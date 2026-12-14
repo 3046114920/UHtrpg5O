@@ -3,147 +3,134 @@
 <HEAD><title>复杂特性计算</title>
 <META name=GENERATOR content="MSHTML 11.00.10570.1001">
 <META content="text/html; charset=UTF-8" http-equiv=Content-Type>
-<STYLE>
-body{line-height:1.5}
 
-html,body { 
-	/* Default Font */
-	font-family: Arial, Helvetica, sans-serif;
-	font-size: 11pt;
-}
-</STYLE>
-</HEAD>
-<BODY>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">预期说明：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">属性收益预期：</font><font face="宋体">按照46点属性计算。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">技能等级收益预期：</font><font face="宋体">按照</font><font face="宋体">46级</font><font face="宋体">计算。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">战斗收益预期：</font><font face="宋体">战斗预期收益按照3轮计算。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">红利收益预期：</font><font face="宋体">红利预期收益按照3场影片计算(也可以按照3次，只不过有些资源的红利属于小而多)</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">支线等级收益预期：</font><font face="宋体">按照B级（3）计算。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">其余收益预期：</font><font face="宋体">针对额外多个目标收益按照3倍计算。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">特殊计算：传奇属性</font><font face="宋体">=9，传奇属性*2=18，属性/2=23，但是在特性价格上，传奇属性*2跟属性/2差不了多少。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">通过概率决定的效果，如暴击，以期望的特性数为准。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">多次攻击行为计算：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">正常的一个标准技能内，可以进行一次攻击行为，而额外一次的攻击行为则需要</font><font face="宋体">A特，怎么计算攻击行为呢，这是一个复杂的计算方法。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">首先，我们需要先判断，该行为需要经过几次防御（防御，豁免，对抗性检定等），一次攻击行为正常来说只经过一次防御。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">在判断多次攻击行为时，我们需要根据以下几个判断：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">1：以下不良点数全部默认为不可叠加；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">2：二次正常的攻击行为是一个A特；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">3：在一次正常的攻击行为后，额外经过一次防御的攻击行为是一个B特；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">4：在一次正常的攻击行为后，额外进行不经过防御的攻击行为是一个A特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">5：一次范围攻击行为在某种程度上与多次攻击行为一致，但是应用面也更小，所以按照B特计算，同时赠送一个默认范围为触及；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">我们按照这</font><font face="宋体">5条例子开始判断这次几次攻击行为，是什么性质的攻击行为，如：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例</font><font face="宋体">1：你对目标进行一次攻击（不计算防御），目标针对你的成功数反射豁免2次，一次豁免伤害，一次豁免不良；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">这个就是典型的</font><font face="宋体">2次攻击行为，他对目标进行了2次攻击行为，分别只进行了1次防御，也就是参考第二条，他需要A特来购买这2次攻击行为。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例</font><font face="宋体">2：你对目标进行一次攻击，目标针对你的胜利数反射豁免，受到差值不良；</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">这个就是典型的额外进行一次攻击行为，你先对目标进行一次攻击，随后目标再根据你的攻击进行豁免，由于额外的攻击行为还要进行一次防御，所以根据第三条来根据判断，这是一个B特。</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例</font><font face="宋体">3：你进行一次攻击时，你可以对目标造成胜利数点不良点数，不进行豁免；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">这个是典型的额外进行一次攻击行为，他对目标进行了</font><font face="宋体">1次攻击行为，进行了1次防御，随后额外进行了一次攻击行为，由于他不再经过第二次防御（不进行豁免，他不是不可豁免），参考第四条，他需要A特来购买额外的这一次攻击行为。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例</font><font face="宋体">4：你进行一次攻击命中时，你可以额外进行一次不经过防御的攻击检定，目标针对你该次攻击检定成功数进行强韧豁免，受到差值点盔甲防御减值；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">这个是典型的额外进行一次攻击行为，他对目标进行了</font><font face="宋体">1次攻击行为，进行了1次防御，随后额外再进行了一次正常的攻击行为，参考第四条，他需要A特来购买额外的这一次攻击行为。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例</font><font face="宋体">5：你对触及内的所有敌人进行一次攻击。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">这是一个典型的范围攻击行为，他对多个目标分别进行了</font><font face="宋体">1次攻击行为，进行了1次防御，参考第五条，这是一个B特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">同时在判断攻击行为能力时，标准动作给的动作特不会计算，但是会额外提供一个占据招式位的特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">关于被动的多次攻击行为能力计算：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">某些多次攻击行为是作为一个被动能力，挂载在一次攻击行为上的，那么，针对该被动能力，一次行动在计算被动的多次攻击行为的特性触发时，那次行动视为同一个连锁，无论那次行动进行了多少次攻击。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">换言之，额外攻击行为不会另开连锁，这意味着若无特殊说明，额外攻击行为不会被反复触发，也不会因为额外攻击行为而触发多次特性结算。</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">治疗：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">根据检定成功数治疗能力在动作价格上与攻击行为一致，也是需要标动，并且不会获得标动的特性，但是会因为占据招式位提供一个特性，并且他也会跟正常攻击行为一样获得你攻击检定的加值与影响你攻击的能力。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">低级范围能力购买建议与范围</font><font face="宋体">BUFF计算：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">低级范围能力可以按照固定值去购买，随后按照对应的特性购买范围，射程等能力。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">范围</font><font face="宋体">buff的特性价格则是按照3倍计算，特殊的，如果你是一个范围BUFF能力，会赠送一个同级对应的范围。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">攻击多一个目标，则是一个</font><font face="宋体">C级特性，前期也可以利用这样子购买，降低群伤压力。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">移动动作进行的攻击行为：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">一个标动的固伤，如果想要用移动动作进行使用，则其伤害减半，迅捷动作进行则其伤害</font><font face="宋体">/4。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">切换类能力的特性计算：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">用书里常有的切换类能力举例，你可以一个标动切换成负能量生物。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">负能量生物是一个</font><font face="宋体">B特，他是一个切换能力，切换是一个次级价格特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">随后你本体的生物类型也还可以切换回去，你本体按照常理来说就是人类（</font><font face="宋体">C特）。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">那么这一个特性就是一个</font><font face="宋体">BC特</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">如果是：你可以切换成负能量生物</font><font face="宋体">/元素生物。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">切换负能量生物（</font><font face="宋体">B）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">切换元素生物（</font><font face="宋体">C）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">本体（</font><font face="宋体">C）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">这就是一个</font><font face="宋体">BCC特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">切换特的公式：（你拥有的总特性数）*3</font><font face="宋体">/（3+你能切换的能力-1）=你每个切换能力拥有多少特性（向下取整）。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例：比如你拥有</font><font face="宋体">AA特，然后有3个写成切换的能力：54D（AA特的D特性）/5*3=32，每个能力的特性是32个基础D特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">无论如何，切换特的能力需要有一个切换的动作，而且不能是自由动作，一般为迅捷动作，并且不需要支付能耗。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">而且切换特的能力或者物品，基本上只能在同一时间生效一个，你可以耗费动作去切换其的效果，比如：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">特殊的，该能力你在场景开始时，只能选择其中一个用法使用，你可以随时使用迅捷动作切换其用法。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">一次永久效果的切换或者改变：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">如切换生物类型与改变环境等能力，如果没有特殊说明，默认时间为在一次短休中切换</font><font face="宋体">/施展（也可以按照1个小时进行撰写）。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">特性的上升与下降：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">一般来说，</font><font face="宋体">rd10出特定一个数字的特性，他的特性可以下降2级，rd10出特定3个数字的特性，特的特性可以下降1级。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例</font><font face="宋体">1：你攻击时可以进行一次rd10，如果出1，可以获得27dp。（D特）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">例</font><font face="宋体">1：你攻击时可以进行一次rd10，如果出1，2,3，可以获得9dp。（D特）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">同时，</font><font face="宋体">2次长休之间/一影片一次，则会让你额外的拥有的特性，每轮一次这种不会让特性降级，只是对部分特性的限制。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">如果你是一个能力</font><font face="宋体">2次长休之间/一影片一次则会让你额外获得2个基础特性/1倍基础特性，默认持续为立即。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">一场景一次的立即能力则是提供给你</font><font face="宋体">1个基础特性。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">对剧情拥有极大影响的特性：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">画风特，如果只是单纯的有一定的效果，比如大范围的改变温度（规则书内的温度的确不厉害）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">或者说改变季节，气候以及别的表现力，比如摩西开海也得看实际的表现力，那么就可以根据其支线等级有个大概的范围，具体如下：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">D级：影响一条街道/属性（技能）*100米</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">C级：影响一座城/属性（技能）*1000米</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">B级：影响一个省/属性（技能）*10000米</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">A级：影响一个国家/属性（技能）*100000米</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">S级：影响星球表面</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">SS级：影响一个星系</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">SSS级：影响整个位面</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">SSSSSS：跨越位面</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">SSSSSSSSS：穿越时间</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">伤害降级与提高：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">一个</font><font face="宋体">D特可以造成2L伤害，那么对应的，1个D理论上就可以造成1A与4B，当然，前者不进行低级售卖，后者可以卖，但是需要注意，当你L变B伤害之后，伤害数是翻倍的同时，目标的豁免是不进行翻倍的，对应的，你需要让对方的“防御”也翻倍，当然最好的办法是不购买B伤能力。毕竟B伤是一种变相的伤害翻倍。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">毕竟你造成终伤也会变向翻倍，来获得收益，实际上还要卡一下联动，只能说不写最好。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">驱散类能力写法</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">价格：</font><font face="宋体">C+1500</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">动作：标准动作</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">能耗：</font><font face="宋体">3点法力</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">射程：</font><font face="宋体">90米</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">目标：一个目标</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">范围：无</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">持续：立即</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">效果：你选择目标身上一个带有持续时间且支线等级不高于</font><font face="宋体">C级的效果，随后进行一次施法检定；本效果的来源选择以其施展的检定或豁免进行对抗，若失败，则使之持续时间结束。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">这是一个</font><font face="宋体">xx效果。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">这里只是一个举例。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">获得动作类</font><font face="宋体">BUFF计算：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">首先，一个</font><font face="宋体">BUFF可以获得动作，那么他每轮只能施展一次，并且开启BUFF的动作等级不能低于获得的动作等级，并且获得动作是一个立即的行为，同时那次BUFF的动作特不计算。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">特殊的，当你使用一个能量池的能力去回复自己的那个能量池，也不会计算能耗特，用生命值、意志力或者其他代价也是一样的。</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">持续性造成伤害的计算：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">一个持续性造成伤害的能力，首先我们按照默认持续</font><font face="宋体">5轮计算，然后持续5轮的每回合造成伤害，需要支付3个同级特性，随后剩余特性可以正常购买；</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">你每为后续的几轮支付能耗</font><font face="宋体">/动作，就可以获得对应的特性。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">比如：你每回合开始造成</font><font face="宋体">1点伤害，持续5轮，每轮需要支付1个标动动作与1点能量池。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">假设他是</font><font face="宋体">D技能，那么他依靠标动还有1点能量池维护，他就可以获得3个同级特，如果需要整轮+能耗维持，那就是获得4个同级特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">当然，由于规则书底层，大部分主动能力都需要带能耗。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">降价类特性的撰写：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">该类特性无法用于有模板特性优待的物品</font><font face="宋体">/能力。（比如模板位）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">固定伤害与固定</font><font face="宋体">DP或者固定治疗点数类能力的购买办法：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">如果一个固伤能力，要额外给他增加伤害，则按照</font><font face="宋体">1D1（也就是附伤）的价格购买。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">一个造成固定点数的能力，无法用特性购买</font><font face="宋体">DP，一个造成检定收益的能力，无法用特性购买固定收益。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">比如治疗能力，无法购买你进行一次检定，然后造成的治疗点数额外增加</font><font face="宋体">3点这种。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">针对一些能力里面的多次动作与能耗判定：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><br></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">可以简单的按照怪卡那边的总特性来判定这是一个什么级别的技能，然后可以获得什么动作特，什么能耗特，级别上限不超过其原本等级。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">（当然，这一类哪怕有了规整也会比较厉害，所以不建议大家过多这样子撰写，不如直接拆分）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">套装类资源的特性：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">针对套装类的资源或者物品，这类物品一般来说都是同等级的物品；你在每个物品的套装特性上投入X</font><font face="宋体">特，随后当你集齐本套装时，获得总特性数为你投入的特性+1特的套装特性；当你失去套装中的任意物品时，同步使套装特性失效。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">组合类武器资源的特性：</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">针对组合类武器的资源，其会在你同时持有两把武器的情况下，使你使用的那把武器，获得另一把未使用武器对应价格的基础特性数。</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">模板位内的全属性购买：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: Calibri"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">针对模版获得的属性，可以再额外投入<font face="宋体">4同级特，使获得的属性</font></font><font face="宋体">变为全属性。</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">针对连续技等类似能力的撰写推荐：</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">可以一个价格购买多个技能，随后不同技能的动作、能量与持续分开计算，随后分配该技能的基础</font><font face="宋体">3特。</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">但是其他正常技能都需要按照正常的技能购买（这种多段是为了让你更好的还原连续技角色，而不会导致强度低太多，但是会有嫖特行为，只能说希望大家自己有点数。）</font></span><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">替锁或类锁类能力：</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">若一个特性的效果是代替你的基因锁生效，其会使你失去基因锁；随后根据对应等级（D/C/B/A/S），使你在能开启基因锁的情况下，进行一次解锁检定，该检定如常享受影响基因锁结果的效果的影响，且拥有其独立生效计算的熟练度；若出目达到10/18/27/36/45，则获得一个D/C/B/A/S级特性。通常而言，这是一个与红利类效果相同的立即效果。这类能力是一个同级无特性。</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体">若一个特性的效果是使你获得一个类锁能力，其不会使你失去基因锁；随后根据对应等级（D/C/B/A/S），使你在能开启基因锁的情况下，进行一次解锁检定，该检定如常享受影响基因锁结果的效果的影响，且拥有其独立生效计算的熟练度；若出目达到10/18/27/36/45，则获得一个无支线/D/C/B/A级特性。通常而言，这是一个与红利类效果相同的立即效果。这类能力是一个同级一特性。</span></p>
-<p class="MsoNormal" style="TEXT-ALIGN: left;MARGIN: 0pt"><span style="FONT-SIZE: 12pt;FONT-FAMILY: 宋体"><font face="宋体">======================================================================================================================</font></span></p></body>
-</html>
+<STYLE>
+body{font-family:宋体;font-size:12pt;line-height:1.5}
+p{margin:0}
+.topic{font-weight:bold;font-size:14pt;margin:4pt 0 2pt}
+.sub{font-weight:bold;margin:6pt 0 0}
+.nav{margin:3pt 0}
+</STYLE></HEAD><BODY>
+<p id="top" style="font-weight:bold;font-size:18pt">复杂特性计算</p>
+<p class="nav"><a href="#t0">估算基准</a>　<a href="#t1">多次攻击</a>　<a href="#t2">治疗、范围与固定收益</a>　<a href="#t3">动作、能耗与持续效果</a></p>
+<p class="nav"><a href="#t4">切换与使用次数</a>　<a href="#t5">剧情范围与驱散</a>　<a href="#t6">物品、模板与连续技</a>　<a href="#t7">替锁与类锁</a></p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t0">估算基准</a></p>
+<p>属性按46点、技能按46级、支线等级按B级（3）估算。战斗收益按3轮估算。</p>
+<p>红利通常按3场影片估算。若每次收益较小且触发频繁，按影片统计更合适；也可按触发3次估算。</p>
+<p>额外惠及多个目标时，通常按单体收益的3倍估算。暴击等按概率触发的效果，按其特性收益的期望值估算。</p>
+<p>例：传奇属性按9计算，传奇属性×2为18，属性÷2为23。两者的数值有差距，折算成特性后的价格却相近。</p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t1">多次攻击</a></p>
+<p>一个标准动作的攻击技能通常包含一次攻击行为。先看每项效果依据哪次检定，再看目标如何防御。防御、豁免和对抗性检定都算作防御手段。以下各例的不良点数均默认不可叠加。</p>
+<p>攻击行为不计标准动作提供的动作特。占用招式位可获得1个特性。</p>
+<p class="sub">两项效果各经过一次防御　加1A</p>
+<p>例一　攻击检定不扣目标防御。目标对同一成功数分别进行两次反射豁免，一次抵抗伤害，一次抵抗不良。</p>
+<p>虽然只投了一次攻击骰，伤害与不良却各自经过一次防御，按两次正常攻击计价。</p>
+<p class="sub">沿用胜利数，追加效果还须过防　加1B</p>
+<p>例二　先正常攻击，再由目标以反射豁免对抗本次攻击的胜利数。豁免失败时，目标承受差值点不良。</p>
+<p>第一次防御已影响胜利数，第二次防御还会削减不良点数。</p>
+<p class="sub">沿用胜利数，追加效果不再过防　加1A</p>
+<p>例三　正常攻击后，直接对目标造成等同于本次胜利数的不良点数。</p>
+<p>不良沿用第一次过防的结果，不再安排第二次豁免。“不进行豁免”与“不可豁免”含义不同。</p>
+<p class="sub">另做一次独立攻击检定　加1A</p>
+<p>例四　第一次攻击命中后，再做一次不扣防御的攻击检定。目标以强韧豁免对抗第二次检定的成功数。豁免失败时，目标的盔甲防御降低，减值等于差值。</p>
+<p>第二击以自己的成功数为准，强韧豁免是这一击的第一次防御，按额外一次正常攻击计价。</p>
+<p class="sub">一次范围攻击　加1B</p>
+<p>例五　攻击触及范围内的所有敌人，每名敌人分别防御一次。按范围攻击计价，默认附送的范围为触及。</p>
+<p class="sub">被动追加攻击</p>
+<p>同一次行动中的多次攻击共用一条连锁。额外攻击不会另开连锁。除非另有说明，同一项被动追加攻击在该连锁内只触发一次，追加的攻击不会让这项特性反复结算。详见<a href="复杂规则裁定.htm">《复杂规则裁定》</a>。</p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t2">治疗、范围与固定收益</a></p>
+<p class="sub">按检定成功数治疗</p>
+<p>此类治疗使用标准动作，按攻击行为计价。标准动作不提供动作特，占用招式位提供1个特性。攻击检定的加值及影响攻击的能力同样适用。</p>
+<p class="sub">增加目标与扩大范围</p>
+<p>攻击额外增加一个目标需1C。低级能力也可先购买固定数值，再分别购买范围、射程等。</p>
+<p>范围增益（BUFF）按单体价格的3倍计算，附送同级对应的范围。</p>
+<p class="sub">固定伤害与动作</p>
+<p>以标准动作造成的固定伤害为基准，改用移动动作时伤害减半，改用迅捷动作时伤害降至原值的1/4。</p>
+<p>增加固定伤害按附伤计价，每1D增加1点。</p>
+<p class="sub">固定值与检定收益</p>
+<p>固定点数类能力不能另购DP，按检定结果取得收益的能力也不能另购固定收益。例如，按检定成功数治疗时，不能再购买“本次额外治疗3点”。</p>
+<p class="sub">伤害等级换算</p>
+<p>1D可造成2L伤害，理论上也可折算为1A或4B伤害。低等级不出售此处的1A伤害。</p>
+<p>将L伤害换成B伤害时，伤害点数翻倍，目标的豁免结果却不会自动翻倍。若采用这种换算，须将目标对应的防御收益也翻倍，并检查最终伤害等联动。为避免重复获益，不建议这样购买B伤害。</p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t3">动作、能耗与持续效果</a></p>
+<p class="sub">授予动作的增益（BUFF）</p>
+<p>每轮最多施展一次。开启动作的等级不得低于所授予的动作等级。获得动作按立即效果处理，本次开启不计动作特。</p>
+<p>例：若增益授予标准动作，就不能用移动动作开启，也不能把开启所用的标准动作再折算为特性。</p>
+<p class="sub">消耗与恢复同一种资源</p>
+<p>消耗某一能量池的能量来恢复该池时，这笔消耗不提供能耗特。以生命值、意志力或其他代价恢复同一种资源时，同样处理。</p>
+<p class="sub">持续伤害</p>
+<p>默认持续5轮。购买连续5轮、每回合造成伤害的效果需3个同级特性，剩余特性可正常分配。后续各轮若须支付动作或能耗，可按维持代价获得相应补正。大部分主动能力仍须有能耗。</p>
+<p>例：一项D级技能持续5轮，每回合开始时造成1点伤害。每轮以1个标准动作和1点能量维持，可获得3个同级特性；改为整轮动作和1点能量维持，则可获得4个同级特性。</p>
+<p class="sub">同一能力包含多次动作或消耗</p>
+<p>参照怪卡规则，以各部分的特性总数估算其技能等级，再确定相应的动作特与能耗特。估算等级不得超过原能力等级。若各部分可以独立使用，建议拆开撰写。</p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t4">切换与使用次数</a></p>
+<p class="sub">形态切换</p>
+<p>切换按次一级的特性计价。例：人类以标准动作切换为负能量生物，也能切回本体。负能量生物计1B，人类本体计1C，合计1B＋1C。若还可切换为元素生物，再计1C，合计1B＋2C。</p>
+<p class="sub">多种用法共用一份预算</p>
+<p>每种用法的特性数＝总特性数×3÷（3＋可切换的用法数－1），结果向下取整。</p>
+<p>例：2A折合54D，分为3种用法。每种用法可用54×3÷5，向下取整得32D。</p>
+<p>同一时间通常只能有一种用法生效。切换必须花费动作，不能使用自由动作。一般使用迅捷动作，无需支付能耗。</p>
+<p>写法示例：场景开始时，选择其中一种用法。此后，你可以用一个迅捷动作切换用法。</p>
+<p class="sub">永久效果的切换或改变</p>
+<p>切换生物类型、改变环境等一次性改变永久效果的能力，未注明耗时的，默认在一次短休中完成。也可明确写为耗时1小时。</p>
+<p class="sub">概率触发</p>
+<p>投掷1次rd10，只有指定的1个数字能触发时，特性通常降低2级；指定的3个数字都能触发时，通常降低1级。</p>
+<p>例：攻击时投掷1次rd10。出1获得27DP，或出1、2、3中的任一数字获得9DP。这两种写法各计1D。</p>
+<p class="sub">次数限制</p>
+<p>每轮一次仅限制触发次数，不降低特性等级。下列补正默认用于立即效果。</p>
+<p>每场景一次：额外获得1个基础特性。</p>
+<p>两次长休之间一次：额外获得2个基础特性。</p>
+<p>每场影片一次：额外获得相当于原基础特性数1倍的特性。</p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t5">剧情范围与驱散</a></p>
+<p class="sub">剧情影响的尺度</p>
+<p>大范围改变温度、季节、气候或分开海面等剧情效果，可依据实际表现和支线等级，参照下列地理尺度或距离估算。影响范围与环境强度分别计算。温度、天气、水压等组件的强度上限见<a href="环境规则.htm#limits">《环境规则》</a>。</p>
+<p>D级　一条街道，或属性（技能）×100米</p>
+<p>C级　一座城市，或属性（技能）×1000米</p>
+<p>B级　一个省，或属性（技能）×10000米</p>
+<p>A级　一个国家，或属性（技能）×100000米</p>
+<p>S级　星球表面</p>
+<p>SS级　一个星系</p>
+<p>SSS级　整个位面</p>
+<p>SSSSSS级　跨越位面</p>
+<p>SSSSSSSSS级　穿越时间</p>
+<p class="sub">驱散类能力示例</p>
+<p>价格：C+1500</p>
+<p>动作：标准动作</p>
+<p>能耗：3点法力</p>
+<p>射程：90米</p>
+<p>目标：一个目标</p>
+<p>范围：无</p>
+<p>持续：立即</p>
+<p>效果：在目标身上选择一个有持续时间且支线等级不高于C级的效果，进行一次施法检定。该效果的来源选择以施展该效果所用的检定或豁免与你对抗。若对方对抗失败，该效果的持续时间立即结束。</p>
+<p>撰写时须注明驱散能力的效果类型。以上仅为示例。</p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t6">物品、模板与连续技</a></p>
+<p class="sub">降价限制</p>
+<p>享有模板特性优待的物品或能力（如模板位），不能再使用降价类特性。</p>
+<p class="sub">套装</p>
+<p>套装部件通常同级。为每件物品分别投入套装特性。集齐整套时，套装效果可用的特性数为各件投入之和再加1特。失去任意一件，套装效果立即失效。</p>
+<p class="sub">组合类武器</p>
+<p>同时持有组成一组的两把武器时，正在使用的武器获得另一把武器对应价格的基础特性数。</p>
+<p class="sub">模板位内的全属性</p>
+<p>在模板提供的属性上额外投入4个同级特性，可将该项属性提升改为全属性提升。</p>
+<p class="sub">连续技</p>
+<p>为还原同一套连续技，可按一个技能的价格购买多段技艺。各段分别计算动作、能耗与持续时间，共同分配这项技能的3个基础特性。独立技能仍须分别购买。</p>
+<p>===========================================================================================================</p>
+<p class="topic"><a name="t7">替锁与类锁</a></p>
+<p>两类能力都在满足基因锁开启条件时进行一次解锁检定。影响基因锁结果的效果照常生效，各能力的熟练度独立计算。通常与红利类效果一样，均为立即效果。</p>
+<p>替锁：失去基因锁，由该能力代替基因锁生效。按“同级无特性”计价，达标后获得1个同级特性。</p>
+<p>类锁：保留基因锁，另获得类锁能力。按“同级一特性”计价，达标后获得1个次一级特性，D级对应无支线特性。</p>
+<p class="sub">解锁检定对照</p>
+<p>D级　出目至少10　替锁获得D级特性，类锁获得无支线特性。</p>
+<p>C级　出目至少18　替锁获得C级特性，类锁获得D级特性。</p>
+<p>B级　出目至少27　替锁获得B级特性，类锁获得C级特性。</p>
+<p>A级　出目至少36　替锁获得A级特性，类锁获得B级特性。</p>
+<p>S级　出目至少45　替锁获得S级特性，类锁获得A级特性。</p>
+<p>===========================================================================================================</p>
+<p>参阅　<a href="简易特性表.htm">简易特性表</a>　<a href="特性补正说明.htm">特性补正说明</a>　<a href="#top">回到页首</a></p></BODY></HTML>

@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>怪卡预算与简易车怪器</title>
+<style type="text/css">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 12px 14px 28px 14px;
+  background-color: #f5f4ec;
+  color: #193d3c;
+  font-family: "Microsoft YaHei", "宋体", SimSun, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+a { color: #12564f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { margin: 2px 0 4px 0; font-size: 22px; color: #123e3c; }
+h2 { margin: 0; font-size: 15px; color: #123e3c; }
+p { margin: 4px 0; }
+small, .muted { color: #546a65; font-size: 12px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+
+.ref-bar {
+  background: #e9f1ee;
+  border: 1px solid #c9dcd6;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.ref-bar b { color: #134f49; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d7dcd3;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.sec-head {
+  border-bottom: 1px solid #e5eae4;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.sec-head-tbl { width: 100%; border-collapse: collapse; }
+.sec-head-tbl td { border: 0; padding: 0; vertical-align: middle; }
+.sec-head-tbl td.right { text-align: right; }
+
+.layout-tbl { width: 100%; border-collapse: separate; border-spacing: 0; }
+.layout-tbl > tbody > tr > td { vertical-align: top; border: 0; padding: 0; }
+.layout-tbl > tbody > tr > td.top-left { width: 47%; padding-right: 10px; }
+.layout-tbl > tbody > tr > td.top-right { width: 53%; padding-left: 2px; }
+
+.form-tbl { width: 100%; border-collapse: separate; border-spacing: 8px 4px; margin: 0 -8px; }
+.form-tbl td { border: 0; padding: 2px 0; vertical-align: top; }
+label.fld { display: block; font-weight: bold; font-size: 13px; color: #193d3c; }
+label.fld span.hint { font-weight: normal; font-size: 12px; color: #5c726d; margin-left: 4px; }
+input[type=text], input[type=number], select, textarea {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  color: #193d3c;
+  background: #ffffff;
+  border: 1px solid #8aa29b;
+  border-radius: 5px;
+  padding: 5px 7px;
+  margin-top: 3px;
+}
+textarea { resize: vertical; line-height: 1.45; }
+input[readonly] { background: #f2f6f5; }
+input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
+
+.btn {
+  display: inline-block;
+  background: #e1eeea;
+  color: #124b45;
+  border: 1px solid #bfd6cf;
+  border-radius: 6px;
+  padding: 5px 10px;
+  margin: 3px 4px 3px 0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:hover { background: #c6dfd7; }
+.btn-pri { background: #134f49; color: #ffffff; border-color: #134f49; }
+.btn-pri:hover { background: #0e3d38; }
+.btn-ghost { background: #f3f5f1; color: #193d3c; border-color: #cfd5cc; }
+.btn-ghost:hover { background: #e5eae3; }
+.btn-del { background: #fdeee9; color: #982f15; border-color: #e6b7a9; }
+.btn-del:hover { background: #f8ddd3; }
+.btn-sm { padding: 3px 8px; font-size: 12px; margin: 0 3px 0 0; }
+
+.hero {
+  background: #134f49;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.hero strong { font-size: 20px; }
+.hero .sub { color: #d4ebe7; font-size: 13px; margin-top: 4px; }
+
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-tbl th, .data-tbl td { border-bottom: 1px solid #dce3df; padding: 6px 4px; text-align: left; }
+.data-tbl th { color: #4d635f; background: #f5f8f7; }
+
+.roster-pill {
+  display: inline-block;
+  background: #f7faf9;
+  color: #193d3c;
+  border: 1px solid #b5cac4;
+  border-radius: 8px;
+  padding: 5px 10px;
+  margin: 3px 6px 3px 0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.roster-pill:hover { background: #e1eeea; }
+.roster-pill.active { background: #134f49; color: #ffffff; border-color: #134f49; }
+.roster-pill .stat {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: #dfebe7;
+  color: #124b45;
+}
+.roster-pill.active .stat { background: #2c6d66; color: #ffffff; }
+.roster-pill.over .stat { background: #fdeee9; color: #982f15; font-weight: bold; }
+.roster-pill.active.over .stat { background: #ffcfc2; color: #7a1f0a; }
+
+.hud {
+  background: #134f49;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.hud.over { background: #812611; }
+.hud-top { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.hud-top td { border: 0; padding: 0; vertical-align: baseline; }
+.hud-title { font-size: 17px; font-weight: bold; }
+.hud-remain { font-size: 19px; font-weight: bold; text-align: right; }
+.hud-grid { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 0 -6px; }
+.hud-grid td {
+  width: 16.66%;
+  background: #1f6059;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #d7eeea;
+}
+.hud.over .hud-grid td { background: #9b3720; color: #ffe3da; }
+.hud-grid td b { display: block; font-size: 15px; color: #ffffff; margin-top: 2px; }
+.hud-note { margin-top: 8px; font-size: 12px; color: #d8eeea; }
+.hud.over .hud-note { color: #ffe0d6; }
+
+.alert { border-radius: 7px; padding: 7px 10px; font-size: 12px; margin: 6px 0; }
+.alert-warn { background: #fff6e6; color: #8a5308; border: 1px solid #ebd0a0; }
+.alert-err { background: #fdeee9; color: #982f15; border: 1px solid #e8b9ab; font-weight: bold; }
+.alert-info { background: #eef5f3; color: #1b4d47; border: 1px solid #cde0da; }
+
+.entry-card {
+  background: #fafbf8;
+  border: 1px solid #d6ddd5;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 9px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #e1eeea;
+  color: #124b45;
+  font-weight: bold;
+  margin-right: 4px;
+}
+.badge-cap { background: #fff6e6; color: #8a5308; border: 1px solid #ebd0a0; }
+.calc-strip {
+  background: #eef5f3;
+  border: 1px solid #cfe0da;
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin: 7px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.calc-strip strong { color: #0e443e; }
+.check-row { margin: 6px 0; font-size: 12px; }
+.check-row label { display: inline-block; margin-right: 14px; cursor: pointer; font-weight: normal; }
+.tpl-ref {
+  background: #f5f8f6;
+  border: 1px solid #d8e0d8;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.hidden-bar {
+  background: #f7f7f2;
+  border: 1px dashed #c4cbc0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #546a65;
+}
+.empty-hint {
+  color: #546a65;
+  font-size: 13px;
+  text-align: center;
+  padding: 12px 8px;
+  border: 1px dashed #cfd6ce;
+  border-radius: 7px;
+  background: #fcfcf9;
+}
+.preview-box {
+  width: 100%;
+  height: 165px;
+  font-family: Consolas, "宋体", monospace;
+  font-size: 12px;
+  background: #f8faf9;
+}
+.status-msg {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12px;
+  color: #146348;
+  font-weight: bold;
+}
+#err { color: #982f15; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ref-bar">
+    <b>快捷查阅：</b>
+    <a href="怪物简易制作方法与资源发放建议.htm">怪物简易制作方法</a>　｜　
+    <a href="模板.htm">生物与装备模板</a>　｜　
+    <a href="简易特性表.htm">简易特性表</a>　｜　
+    <a href="特性补正说明.htm">特性补正说明</a>　｜　
+    <a href="复杂特性计算.htm">复杂特性计算</a>　｜　
+    <a href="桌边速查.htm">桌边速查</a>
+  </div>
+
+  <table class="sec-head-tbl" style="margin-bottom:8px">
+    <tr>
+      <td>
+        <small>无限流 TRPG　/　圈版 1.293　·　规则书内置离线车怪工具</small>
+        <h1>怪卡预算与简易车怪器</h1>
+      </td>
+      <td class="right">
+        <span id="statusMsg" class="status-msg"></span>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ==================== 顶部：遭遇预算与阵容配置 ==================== -->
+  <table class="layout-tbl">
+    <tr>
+      <td class="top-left">
+        <div class="card">
+          <div class="sec-head">
+            <h2>遭遇参数与常用预设</h2>
+          </div>
+          <div id="presets" style="margin-bottom:6px"></div>
+          <table class="form-tbl">
+            <tr>
+              <td style="width:40%">
+                <label class="fld">玩家人数
+                  <input id="n" type="text" value="4">
+                </label>
+              </td>
+              <td style="width:60%">
+                <label class="fld">实际人均特性（D特）
+                  <input id="r" type="text" value="6">
+                </label>
+              </td>
+            </tr>
+          </table>
+          <small class="muted">白卡填 0。每条 D 级支线×2、每满 500 分与每满 3XP 各 +1（分别舍零头后全队取平均向下取整）。</small>
+          <hr style="border:0;border-top:1px solid #e2e6e1;margin:8px 0">
+          <table class="form-tbl">
+            <tr>
+              <td style="width:33.3%"><label class="fld">BOSS 数<input id="b" type="text" value="0"></label></td>
+              <td style="width:33.3%"><label class="fld">精英数<input id="e" type="text" value="2"></label></td>
+              <td style="width:33.3%"><label class="fld">杂兵数<input id="m" type="text" value="0"></label></td>
+            </tr>
+          </table>
+        </div>
+      </td>
+      <td class="top-right">
+        <p id="err"></p>
+        <div id="out"></div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ==================== 主体：逐只简易车怪编辑器 ==================== -->
+  <div class="card" id="rosterCard">
+    <div class="sec-head">
+      <table class="sec-head-tbl">
+        <tr>
+          <td><h2>选择阵容内具体怪物（逐只独立记账）</h2></td>
+          <td class="right">
+            <button type="button" class="btn btn-pri btn-sm" id="btnCopyOne">复制当前怪卡</button>
+            <button type="button" class="btn btn-sm" id="btnCopyAll">复制整场阵容</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnToggleSave">存档串备份/恢复</button>
+            <button type="button" class="btn btn-del btn-sm" id="btnResetOne">重置当前怪</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div id="rosterBar"></div>
+    <div id="hiddenDraftsBar" class="hidden-bar" style="display:none"></div>
+    <div id="saveBox" style="display:none;margin-top:10px;padding-top:8px;border-top:1px dashed #c8d2cc">
+      <small class="muted">提示：CHM 内置阅读器关闭后可能不保留临时缓存；如需长久保存本场车怪进度，可点击“生成存档串”复制到记事本，下次粘贴回此处点“恢复进度”。</small>
+      <textarea id="jsonBox" class="preview-box" style="height:90px;margin-top:5px" placeholder="点击下方按钮生成存档串，或把之前保存的存档串粘贴到此框..."></textarea>
+      <div style="margin-top:4px">
+        <button type="button" class="btn btn-sm" id="btnGenJson">生成并复制存档串</button>
+        <button type="button" class="btn btn-pri btn-sm" id="btnLoadJson">从上方存档串恢复进度</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCloseSave">收起</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editorBody"></div>
+</div>
+
+<script type="text/javascript">
+/* 100% ES5 / IE11 / CHM 兼容版怪卡预算与简易车怪器（圈版 1.293） */
+(function () {
+  var LEVELS = ['无支线', 'D', 'C', 'B', 'A', 'S'];
+  var TIER_D = [0, 1, 3, 9, 27, 81];
+  var SUB_TIER_D = [0, 0, 1, 3, 9, 27];
+  var BIO_TPL_DEFAULT_D = [1, 2, 6, 18, 54, 162];
+  var BIO_TPL_INFO = [
+    { attr: '2项为4，7项为2', skill: '1×5级，2×3级，3×1级', note: '按《模板》为2个无支线特（2/3D），整数折算未定，可在扣费栏手调' },
+    { attr: '2项为6，3项为4，4项为2', skill: '1×7级，2×5级，3×3级，4×1级', note: '实扣2D；自带15战斗专长已由上方遭遇专长替换' },
+    { attr: '2项为11，3项为6，4项为4', skill: '2×9级，3×7级，4×5级，5×3级，2×1级', note: '实扣2C（6D）' },
+    { attr: '2项为26，3项为16，4项为11', skill: '3×11级，4×9级，5×7级，4×5级', note: '实扣2B（18D）' },
+    { attr: '2项为51，3项为31，4项为21', skill: '4×13级，5×11级，6×9级，1×7级', note: '实扣2A（54D）' },
+    { attr: '2项为141，3项为86，4项为51', skill: '5×15级，6×13级，5×11级', note: '实扣2S（162D）' }
+  ];
+  var EQUIP_TPL_PTS = [4, 12, 36, 108, 324, 972];
+  var ITEM_STD_COST_D = [1, 3, 9, 27, 81, 243];
+  var ITEM_STD_LABEL = ['500分（无支线）', 'D+500', 'C+1500', 'B+4500', 'A+13500', 'S+40500'];
+  var ENERGY_KEYS = ['none', 'pool', 'will', 'hpL', 'hpA', 'custom'];
+  var ENERGY_TABLE = {
+    none:   { label: '无能耗',           cost: ['无', '无', '无', '无', '无', '无'] },
+    pool:   { label: '通用能量池',       cost: ['未定（手填）', '1点通用能量池', '3点通用能量池', '9点通用能量池', '27点通用能量池', '81点通用能量池'] },
+    will:   { label: '意志力',           cost: ['未定（手填）', '1点意志力', '1点意志力', '3点意志力', '9点意志力', '27点意志力'] },
+    hpL:    { label: '生命值（严重伤）', cost: ['未定（手填）', '3点严重伤害', '9点严重伤害', '27点严重伤害', '81点严重伤害', '243点严重伤害'] },
+    hpA:    { label: '生命值（恶性伤）', cost: ['未定（手填）', '1点恶性伤害', '3点恶性伤害', '9点恶性伤害', '27点恶性伤害', '81点恶性伤害'] },
+    custom: { label: '自定义/其他支付',  cost: ['手填', '手填', '手填', '手填', '手填', '手填'] }
+  };
+  var LONG_DUR_TEXT = ['未定', '10分钟', '30分钟', '2小时', '1天', '1周以上'];
+  var STORAGE_KEY = 'quanban_1293_chm_monster_v1';
+
+  /* -------------------- ES5 工具函数 -------------------- */
+  function $(id) { return document.getElementById(id); }
+  function findByAttr(root, attr) {
+    var all = root.getElementsByTagName('*'), out = [], i;
+    for (i = 0; i < all.length; i++) {
+      if (all[i].getAttribute(attr) !== null && all[i].getAttribute(attr) !== '') out.push(all[i]);
+    }
+    return out;
+  }
+  function isNum(v) { return typeof v === 'number' && !isNaN(v) && isFinite(v); }
+  function isNonNegInt(v) { return isNum(v) && v >= 0 && Math.floor(v) === v && v <= 9007199254740991; }
+  // IE11/CHM 安全输入绑定：改用 onchange 与防抖 onkeyup，彻底避开 IE11 占位符事件死循环
+  function bindTextChange(el, fn) {
+    if (!el) return;
+    var timer = null;
+    function fire() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      fn.call(el);
+    }
+    el.onchange = fire;
+    el.onkeyup = function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(fire, 90);
+    };
+  }
+  function parseNum(s) {
+    if (s === '' || s === null || s === undefined) return NaN;
+    var n = Number(s);
+    return isNum(n) ? n : NaN;
+  }
+  function truncNum(v) { return v < 0 ? Math.ceil(v) : Math.floor(v); }
+  function round2(v) {
+    var n = Number(v);
+    if (!isNum(n)) return 0;
+    return Math.round(n * 100) / 100;
+  }
+  function fmtNum(v) {
+    var r = round2(v);
+    return String(r);
+  }
+  function trimStr(s) { return String(s === null || s === undefined ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  var uidSeq = 1;
+  function uid(prefix) { return prefix + '_' + (uidSeq++); }
+
+  var statusTimer = null;
+  function showStatus(msg) {
+    var el = $('statusMsg');
+    if (!el) return;
+    el.innerHTML = esc(msg);
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { el.innerHTML = ''; }, 2600);
+  }
+
+  /* -------------------- 1.293 核心规则推算 -------------------- */
+  function budget(n, r, counts) {
+    var weight = counts[0] * 3 + counts[1] * 2 + counts[2];
+    if (weight < 1 || weight > 12) throw new Error('总权重须在 1 至 12 之间。超过 12 请分批计算。');
+    var total = Math.floor(Math.max(15, r) * (n + 4) / 4);
+    var feat = Math.min(15, r);
+    var a, b;
+    if (weight <= 3) { a = 1; b = 1; }
+    else if (weight <= 5) { a = 3; b = 4; }
+    else if (weight <= 8) { a = 7; b = 10; }
+    else { a = 1; b = 2; }
+    var thresholds = [21, 63, 189, 567, 1701];
+    var grade = 0, i;
+    for (i = 0; i < thresholds.length; i++) {
+      if (r >= thresholds[i]) grade++;
+    }
+    var rows = [];
+    for (i = 0; i < 3; i++) {
+      var count = counts[i];
+      rows.push({
+        count: count,
+        base: Math.floor(total * (3 - i) * a / (3 * b)),
+        points: Math.ceil(feat * (3 - i) / weight),
+        hp: i === 0 ? 2 * n : (i === 1 && count ? Math.max(2, Math.floor(2 * n / count)) : null)
+      });
+    }
+    return { rows: rows, weight: weight, total: total, feat: feat, grade: grade, discount: a === b ? '无折扣' : (a + '/' + b) };
+  }
+
+  function getEffectGrade(baseD) {
+    var d = Number(baseD) || 0;
+    if (d >= 162) return 5;
+    if (d >= 54) return 4;
+    if (d >= 18) return 3;
+    if (d >= 6) return 2;
+    if (d >= 2) return 1;
+    return 0;
+  }
+
+  function getItemCostGrade(costD) {
+    var d = Number(costD) || 0;
+    if (d >= 243) return 5;
+    if (d >= 81) return 4;
+    if (d >= 27) return 3;
+    if (d >= 9) return 2;
+    if (d >= 3) return 1;
+    if (d >= 1) return 0;
+    return -1;
+  }
+
+  function calcTemplateCost(monster, tplTier) {
+    if (!monster.useTemplate) return 0;
+    var ov = parseNum(monster.tplCostOverride);
+    if (isNum(ov)) return Math.max(0, round2(ov));
+    return BIO_TPL_DEFAULT_D[tplTier] || 0;
+  }
+
+  function calcItem(item, monsterTplTier) {
+    var grade = Math.max(0, Math.min(5, Number(item.grade) || 0));
+    var branchMult = item.branchDouble ? 2 : 0;
+    var scoreMult = item.scoreDouble ? 1 : 0;
+    var stdCost = round2(ITEM_STD_COST_D[grade] + (branchMult + scoreMult) * (grade === 0 ? 1 : TIER_D[grade]));
+    var ov = parseNum(item.customCostD);
+    var hasCustom = isNum(ov);
+    var costD = hasCustom ? Math.max(0, round2(ov)) : stdCost;
+
+    var isEquipTpl = (item.kind === 'weapon' || item.kind === 'armor' || item.kind === 'shield');
+    var isConsumable = (item.kind === 'consumable');
+    var isSlotless = (item.kind === 'slotless');
+    var availText = '';
+    var availD = costD;
+    var tplNote = '';
+    var capped = false;
+    var warnings = [];
+
+    if (!item.droppable) {
+      availD = costD;
+      availText = fmtNum(availD) + 'D（非战利品 1:1 换特，无装备模板点数）';
+    } else if (isConsumable) {
+      availD = costD;
+      availText = '投入 ' + fmtNum(costD) + 'D（怪卡消耗品按每场景一次处理，不享玩家消耗品倍率）';
+      warnings.push('1.293：怪卡消耗品按“每场景一次”处理，实际可用特性请结合场景复核。');
+    } else if (isSlotless) {
+      availD = costD;
+      availText = fmtNum(availD) + 'D（无槽位物品，无占槽优待与装备模板）';
+    } else {
+      var costGrade = getItemCostGrade(costD);
+      var refGrade = hasCustom ? costGrade : Math.min(grade, costGrade);
+      var bonusTier = refGrade < 0 ? -1 : Math.min(refGrade, monsterTplTier);
+      var bonusD = bonusTier < 0 ? 0 : (bonusTier === 0 ? round2(1 / 3) : TIER_D[bonusTier]);
+      availD = round2(costD + bonusD);
+      var effDispGrade = (hasCustom && costGrade >= 0) ? Math.max(grade, costGrade) : grade;
+      capped = (effDispGrade > monsterTplTier) && (bonusTier >= 0);
+
+      if (bonusTier < 0) {
+        availText = fmtNum(availD) + 'D（投入不足 1D，无占槽优待与模板）';
+      } else {
+        var bonusLbl = bonusTier === 0 ? '+1无支线特(约0.33D)' : ('+1' + LEVELS[bonusTier] + '特(' + TIER_D[bonusTier] + 'D)');
+        availText = fmtNum(availD) + 'D（投入 ' + fmtNum(costD) + 'D ' + bonusLbl + '，优待按' + LEVELS[bonusTier] + '级计）';
+      }
+      if (isEquipTpl && bonusTier >= 0) {
+        var pts = EQUIP_TPL_PTS[bonusTier];
+        var kindNm = item.kind === 'weapon' ? '武器' : (item.kind === 'armor' ? '盔甲' : '盾牌');
+        var baseStat = item.kind === 'weapon' ? '＋1L武器伤害' : (item.kind === 'armor' ? '＋2盔甲防御' : '＋2盾防＋0B伤');
+        tplNote = LEVELS[bonusTier] + '级' + kindNm + '模板（' + pts + '点' + baseStat + '）';
+        if (capped) {
+          warnings.push('物品支线等级仍保持 ' + LEVELS[effDispGrade] + ' 级不变，但占槽优待（+1' + LEVELS[bonusTier] + '特）与装备模板均按怪物 ' + LEVELS[monsterTplTier] + ' 级模板封顶，超额投入按 1:1 计入自由特性。');
+        }
+      } else if (capped) {
+        warnings.push('物品支线等级仍保持 ' + LEVELS[effDispGrade] + ' 级不变，但占槽优待受怪物 ' + LEVELS[monsterTplTier] + ' 级模板封顶，超额投入按 1:1 计入自由特性。');
+      }
+      if (hasCustom && costGrade < grade) {
+        warnings.push('自定义投入 ' + fmtNum(costD) + 'D 低于 ' + LEVELS[grade] + ' 级标准价，优待与模板已按实际投入档位折算。');
+      }
+    }
+    if (grade > monsterTplTier) {
+      warnings.push('该物品为 ' + LEVELS[grade] + ' 级，高于怪物当前 ' + LEVELS[monsterTplTier] + ' 级模板（规则通常建议资源不高于模板等级）。');
+    }
+    return { grade: grade, stdCost: stdCost, costD: costD, availD: availD, availText: availText, tplNote: tplNote, capped: capped, warnings: warnings };
+  }
+
+  function calcSkill(skill, monsterTplTier) {
+    var baseD = Math.max(0, round2(Number(skill.baseD) || 0));
+    var effectTier = getEffectGrade(baseD);
+    var capTier = Math.min(effectTier, monsterTplTier);
+    var isCapped = effectTier > monsterTplTier;
+    var unitD = TIER_D[capTier];
+    var subUnitD = SUB_TIER_D[capTier];
+    var tierLabel = LEVELS[capTier];
+    var isAttack = (skill.category === 'attack');
+    var buyLongDur = (skill.duration === 'long');
+    var notes = [];
+    var breakdown = [];
+    var act = skill.action || 'standard';
+
+    if (capTier === 0) {
+      notes.push('补正档位为“无支线”：《特性补正说明》未定义无支线级能耗与补正，自动按 0D 计，可在手动微调栏自定义。');
+    }
+    if (isAttack && act !== 'passive') {
+      notes.push('调用手持武器的射程无需花特；独立射程与范围由 ST 另计。');
+    }
+    if (isCapped) {
+      notes.push('效果按投入 ' + fmtNum(baseD) + 'D 定为 ' + LEVELS[effectTier] + ' 级；动作、能耗、持续与招式补正受怪物 ' + LEVELS[monsterTplTier] + ' 级模板封顶，最高按 ' + tierLabel + ' 级计算。');
+    }
+
+    var actionD = 0, styleD = 0;
+    if (act === 'passive') {
+      breakdown.push('被动/常驻：动作 0D');
+    } else if (isAttack) {
+      if (act === 'reflex' || act === 'free') {
+        actionD = -unitD;
+        breakdown.push((act === 'reflex' ? '反射' : '自由') + '动作：' + fmtNum(actionD) + 'D');
+      } else if (act === 'none') {
+        actionD = -2 * unitD;
+        breakdown.push('无需动作：' + fmtNum(actionD) + 'D');
+      } else {
+        var aNm = act === 'standard' ? '标准' : (act === 'move' ? '移动' : '迅捷');
+        breakdown.push(aNm + '动作（攻击不领动作特）：0D');
+        if (act === 'move' || act === 'swift') {
+          notes.push('非标准动作攻击若为固伤请注意《复杂特性计算》移动减半/迅捷÷4，或另购动作下降特。');
+        }
+      }
+      if (!skill.callsOtherStyle) {
+        styleD = unitD;
+        breakdown.push('招式特（+1' + tierLabel + '）：+' + fmtNum(styleD) + 'D');
+      } else {
+        breakdown.push('调用其他招式：无招式特（0D）');
+      }
+    } else {
+      if (act === 'reflex' || act === 'free') {
+        actionD = -unitD;
+        breakdown.push((act === 'reflex' ? '反射' : '自由') + '动作：' + fmtNum(actionD) + 'D');
+      } else if (act === 'none') {
+        actionD = -2 * unitD;
+        breakdown.push('无需动作：' + fmtNum(actionD) + 'D');
+      } else if (skill.isActionBuff) {
+        breakdown.push('获得动作类BUFF（不计动作特）：0D');
+        notes.push('获得动作类BUFF每轮限施展1次，且开启动作等级不得低于所获动作等级。');
+      } else if (buyLongDur) {
+        breakdown.push('已购买长持续（动作不提供动作特）：0D');
+      } else if (act === 'standard') {
+        actionD = 2 * unitD;
+        breakdown.push('标准动作（+2' + tierLabel + '）：+' + fmtNum(actionD) + 'D');
+      } else if (act === 'move') {
+        actionD = unitD;
+        breakdown.push('移动动作（+1' + tierLabel + '）：+' + fmtNum(actionD) + 'D');
+      } else if (act === 'swift') {
+        actionD = subUnitD;
+        breakdown.push('迅捷动作（+1次级）：+' + fmtNum(actionD) + 'D');
+        if (capTier === 1) notes.push('D级迅捷动作提供1个无支线特（1/3D），可在手动微调栏补充。');
+      }
+    }
+
+    var sustainD = 0;
+    if (skill.sustainAction && skill.sustainAction !== 'none') {
+      if (skill.sustainAction === 'standard') {
+        sustainD = 2 * unitD;
+        breakdown.push('引导维持·标动：+' + fmtNum(sustainD) + 'D');
+      } else if (skill.sustainAction === 'move') {
+        sustainD = unitD;
+        breakdown.push('引导维持·移动：+' + fmtNum(sustainD) + 'D');
+      } else if (skill.sustainAction === 'swift') {
+        sustainD = subUnitD;
+        breakdown.push('引导维持·迅捷：+' + fmtNum(sustainD) + 'D');
+      }
+    }
+
+    var durD = 0;
+    var dur = skill.duration || 'instant';
+    if (act === 'passive') {
+      breakdown.push('被动常驻：持续 0D');
+    } else if (dur === 'instant') {
+      durD = isAttack ? unitD : (2 * unitD);
+      breakdown.push((isAttack ? '立即攻击（+1' : '独立立即BUFF（+2') + tierLabel + '）：+' + fmtNum(durD) + 'D');
+    } else if (dur === 'instantAttached') {
+      durD = unitD;
+      breakdown.push('附带行为立即（+1' + tierLabel + '）：+' + fmtNum(durD) + 'D');
+    } else if (dur === 'r1_5') {
+      durD = unitD;
+      breakdown.push('持续1~5轮（+1' + tierLabel + '）：+' + fmtNum(durD) + 'D');
+    } else if (dur === 'r6_10') {
+      durD = 2 * subUnitD;
+      breakdown.push('持续6~10轮（+2次级）：+' + fmtNum(durD) + 'D');
+    } else if (dur === 'r11_20') {
+      durD = subUnitD;
+      breakdown.push('持续11~20轮（+1次级）：+' + fmtNum(durD) + 'D');
+    } else if (dur === 'm5') {
+      breakdown.push('持续5分钟（默认）：0D');
+    } else if (dur === 'long') {
+      durD = -unitD;
+      breakdown.push('购买长持续（' + LONG_DUR_TEXT[capTier] + '，-1' + tierLabel + '）：' + fmtNum(durD) + 'D');
+    }
+
+    var payD = 0;
+    var payMode = skill.payMode || 'none';
+    var eInfo = ENERGY_TABLE[payMode] || ENERGY_TABLE.none;
+    var autoEnergyText = payMode === 'custom'
+      ? (skill.customPayText || '自定义支付（请手填）')
+      : eInfo.cost[capTier];
+    if (act !== 'passive' && payMode !== 'none') {
+      if (payMode === 'custom') {
+        breakdown.push('自定义支付：0D（请在手动微调栏填补正）');
+      } else {
+        payD = unitD;
+        breakdown.push('能耗补正（' + autoEnergyText + '，+1' + tierLabel + '）：+' + fmtNum(payD) + 'D');
+        if (payMode === 'pool' && capTier >= 1) {
+          notes.push('使用通用能量池能耗须怪物已具备对应能量池。');
+        }
+      }
+    } else if (act !== 'passive') {
+      breakdown.push('无能耗：0D');
+    }
+
+    var manualModD = isNum(Number(skill.manualModD)) ? round2(Number(skill.manualModD)) : 0;
+    if (manualModD !== 0) {
+      breakdown.push('手动微调：' + (manualModD > 0 ? '+' : '') + fmtNum(manualModD) + 'D');
+    }
+    var totalModD = round2(actionD + styleD + sustainD + durD + payD + manualModD);
+    var usableD = round2(baseD + totalModD);
+    if (usableD < 0) notes.push('警告：实际可用特性小于 0，请提高投入或调整动作！');
+
+    return {
+      baseD: baseD, effectTier: effectTier, capTier: capTier, isCapped: isCapped,
+      actionD: actionD, styleD: styleD, sustainD: sustainD, durD: durD, payD: payD, manualModD: manualModD,
+      totalModD: totalModD, usableD: usableD, autoEnergyText: autoEnergyText, breakdown: breakdown, notes: notes
+    };
+  }
+
+  function calcMonsterSummary(slot, monster, ctx) {
+    var maxAllowedTpl = ctx.grade;
+    var minSuggestTpl = slot.role === 'boss' ? ctx.grade : Math.max(0, ctx.grade - 1);
+    var tplTier = (monster.tplTier === '' || monster.tplTier === null || monster.tplTier === undefined)
+      ? maxAllowedTpl
+      : Math.max(0, Math.min(5, Number(monster.tplTier)));
+
+    var warnings = [];
+    if (tplTier > maxAllowedTpl) {
+      warnings.push('所选 ' + LEVELS[tplTier] + ' 级模板高于当前人均允许的最高模板（' + LEVELS[maxAllowedTpl] + '级）。');
+    } else if (slot.role !== 'boss' && tplTier < minSuggestTpl) {
+      warnings.push('所选 ' + LEVELS[tplTier] + ' 级模板低于建议下限（' + LEVELS[minSuggestTpl] + '级，可与BOSS同级或低一级）。');
+    }
+
+    var rawEx = Number(monster.featExchange);
+    var featEx = isNum(rawEx) ? truncNum(rawEx) : 0;
+    if (featEx > slot.points) warnings.push('出售专长（' + featEx + '）超过了本怪分配专长（' + slot.points + '点）。');
+    var availFeats = slot.points - featEx;
+    var totalBudgetD = round2(slot.base + featEx);
+    var tplCostD = calcTemplateCost(monster, tplTier);
+
+    var hpD = Math.max(0, round2(Number(monster.hpD) || 0));
+    var autoHpPerD = slot.role === 'boss'
+      ? (2 * ctx.n)
+      : (slot.role === 'elite' ? Math.max(2, Math.floor(2 * ctx.n / Math.max(1, ctx.counts[1]))) : 2);
+    var hpOv = parseNum(monster.hpPerDOverride);
+    var hpPerD = isNum(hpOv) ? Math.max(0, round2(hpOv)) : autoHpPerD;
+    var hpGain = Math.floor(hpD * hpPerD);
+    var hpRatioLimit = tplTier <= 2 ? (1 / 5) : (1 / 3);
+    var hpSuggestMaxD = Math.floor(Math.max(0, totalBudgetD) * hpRatioLimit);
+    if (hpD > hpSuggestMaxD && totalBudgetD > 0) {
+      warnings.push('生命投入 ' + fmtNum(hpD) + 'D 超过建议上限（' + (tplTier <= 2 ? '无/D/C级 <= 1/5' : 'B/A/S级 <= 1/3') + '，约 ' + hpSuggestMaxD + 'D）。');
+    }
+
+    var statsD = 0, statDetails = [], i;
+    var statsArr = monster.stats || [];
+    for (i = 0; i < statsArr.length; i++) {
+      var st = statsArr[i];
+      var rCost = Math.max(0, round2(Number(st.costD) || 0));
+      var eCost = st.scaleByPlayers ? round2(rCost * ctx.n) : rCost;
+      statsD = round2(statsD + eCost);
+      statDetails.push({ id: st.id, cat: st.cat, name: st.name, costD: rCost, scaleByPlayers: !!st.scaleByPlayers, note: st.note, effCostD: eCost });
+    }
+
+    var itemsD = 0, itemDetails = [];
+    var itemsArr = monster.items || [];
+    for (i = 0; i < itemsArr.length; i++) {
+      var it = itemsArr[i];
+      var iRes = calcItem(it, tplTier);
+      itemsD = round2(itemsD + iRes.costD);
+      itemDetails.push({ item: it, calc: iRes });
+    }
+
+    var skillsD = 0, skillDetails = [];
+    var skillsArr = monster.skills || [];
+    for (i = 0; i < skillsArr.length; i++) {
+      var sk = skillsArr[i];
+      var sRes = calcSkill(sk, tplTier);
+      skillsD = round2(skillsD + sRes.baseD);
+      skillDetails.push({ skill: sk, calc: sRes });
+    }
+
+    var spentD = round2(tplCostD + hpD + statsD + itemsD + skillsD);
+    var remainD = round2(totalBudgetD - spentD);
+    return {
+      tplTier: tplTier, maxAllowedTpl: maxAllowedTpl, tplCostD: tplCostD,
+      featEx: featEx, availFeats: availFeats, totalBudgetD: totalBudgetD,
+      hpD: hpD, autoHpPerD: autoHpPerD, hpPerD: hpPerD, hpGain: hpGain, hpSuggestMaxD: hpSuggestMaxD,
+      statsD: statsD, statDetails: statDetails,
+      itemsD: itemsD, itemDetails: itemDetails,
+      skillsD: skillsD, skillDetails: skillDetails,
+      spentD: spentD, remainD: remainD, isOver: remainD < 0, warnings: warnings
+    };
+  }
+
+  /* -------------------- 状态管理与阵容派生 -------------------- */
+  function makeDefaultMonster(slot) {
+    return {
+      name: slot.defaultTitle, roleNote: '', useTemplate: true,
+      tplTier: null, tplCostOverride: '', featExchange: 0, featNotes: '',
+      hpD: 0, hpPerDOverride: '', stats: [], items: [], skills: []
+    };
+  }
+  function makeDefaultStat() {
+    return { id: uid('st'), cat: '防御', name: '', costD: 0, scaleByPlayers: false, note: '' };
+  }
+  function makeDefaultItem(defaultGrade) {
+    return {
+      id: uid('it'), name: '', kind: 'weapon', droppable: true,
+      grade: defaultGrade, branchDouble: false, scoreDouble: false, customCostD: '', note: ''
+    };
+  }
+  function makeDefaultSkill(cat) {
+    return {
+      id: uid('sk'), name: '', baseD: 6, category: cat || 'attack',
+      action: 'standard', callsOtherStyle: false, isActionBuff: false,
+      sustainAction: 'none', duration: cat === 'buff' ? 'r1_5' : 'instant',
+      payMode: 'pool', customPayText: '', manualModD: 0, detail: ''
+    };
+  }
+
+  var appState = {
+    encounter: { n: 4, r: 6, b: 0, e: 2, m: 0 },
+    activeSlotKey: 'elite-1',
+    monsters: {}
+  };
+  var currentCtx = null;
+  var inputIds = ['n', 'r', 'b', 'e', 'm'];
+
+  var isChmProto = (typeof window !== 'undefined' && window.location && String(window.location.protocol || '').toLowerCase() === 'mk:');
+
+  function tryLoadStorage() {
+    if (isChmProto) return;
+    try {
+      if (!window.localStorage) return;
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && d.encounter) {
+        for (var i = 0; i < inputIds.length; i++) {
+          var k = inputIds[i];
+          if (isNonNegInt(d.encounter[k])) appState.encounter[k] = d.encounter[k];
+        }
+      }
+      if (d && typeof d.activeSlotKey === 'string') appState.activeSlotKey = d.activeSlotKey;
+      if (d && d.monsters && typeof d.monsters === 'object') appState.monsters = d.monsters;
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function trySaveStorage() {
+    if (isChmProto) return;
+    try {
+      if (!window.localStorage) return;
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function buildRoster(calc) {
+    var specs = [
+      { role: 'boss', label: 'BOSS', idx: 0 },
+      { role: 'elite', label: '精英', idx: 1 },
+      { role: 'minion', label: '杂兵', idx: 2 }
+    ];
+    var list = [], i, k;
+    for (i = 0; i < specs.length; i++) {
+      var sp = specs[i];
+      var row = calc.rows[sp.idx];
+      for (k = 1; k <= row.count; k++) {
+        list.push({
+          key: sp.role + '-' + k,
+          role: sp.role,
+          roleLabel: sp.label,
+          index: k,
+          defaultTitle: row.count > 1 ? (sp.label + ' #' + k) : sp.label,
+          base: row.base,
+          points: row.points,
+          hp: row.hp
+        });
+      }
+    }
+    return list;
+  }
+
+  function ensureMonster(slot) {
+    if (!appState.monsters[slot.key]) {
+      appState.monsters[slot.key] = makeDefaultMonster(slot);
+    }
+    return appState.monsters[slot.key];
+  }
+
+  function monsterHasContent(m) {
+    if (!m) return false;
+    return !!(
+      trimStr(m.roleNote) || trimStr(m.featNotes) ||
+      Number(m.hpD) > 0 || Number(m.featExchange) !== 0 ||
+      (m.stats && m.stats.length > 0) ||
+      (m.items && m.items.length > 0) ||
+      (m.skills && m.skills.length > 0)
+    );
+  }
+
+  function getActivePair() {
+    if (!currentCtx || !currentCtx.roster.length) return null;
+    for (var i = 0; i < currentCtx.roster.length; i++) {
+      if (currentCtx.roster[i].key === appState.activeSlotKey) {
+        return { slot: currentCtx.roster[i], monster: ensureMonster(currentCtx.roster[i]) };
+      }
+    }
+    return { slot: currentCtx.roster[0], monster: ensureMonster(currentCtx.roster[0]) };
+  }
+
+  /* -------------------- 左侧预算与预设 -------------------- */
+  function initPresets() {
+    var list = [
+      ['白卡', 4, 0, 1, 0, 0],
+      ['首场后 · 双精英', 4, 6, 0, 2, 0],
+      ['三类混编', 4, 16, 1, 1, 1],
+      ['一带三', 4, 63, 1, 0, 3],
+      ['B 级首领', 3, 189, 1, 0, 0]
+    ];
+    var wrap = $('presets');
+    for (var i = 0; i < list.length; i++) {
+      (function (item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm';
+        btn.innerHTML = esc(item[0]);
+        btn.onclick = function () {
+          for (var j = 0; j < inputIds.length; j++) {
+            $(inputIds[j]).value = item[j + 1];
+          }
+          run();
+        };
+        wrap.appendChild(btn);
+      })(list[i]);
+    }
+  }
+
+  var runningBudget = false;
+  function run() {
+    if (runningBudget) return;
+    runningBudget = true;
+    $('out').innerHTML = '';
+    $('err').innerHTML = '';
+    try {
+      var vals = [], i;
+      for (i = 0; i < inputIds.length; i++) {
+        vals.push(parseNum($(inputIds[i]).value));
+      }
+      var n = vals[0], r = vals[1], counts = [vals[2], vals[3], vals[4]];
+      for (i = 0; i < vals.length; i++) {
+        if (!isNonNegInt(vals[i])) throw new Error('请填写有效的非负整数，玩家至少一人。');
+      }
+      if (n < 1 || !isNonNegInt((n + 4) * Math.max(15, r) * 30)) {
+        throw new Error('请填写有效的非负整数，玩家至少一人。');
+      }
+      appState.encounter = { n: n, r: r, b: counts[0], e: counts[1], m: counts[2] };
+      var calc = budget(n, r, counts);
+      var rowsHtml = '', sumD = 0, sumPts = 0;
+      var roleNames = ['BOSS', '精英', '杂兵'];
+      for (i = 0; i < 3; i++) {
+        var row = calc.rows[i];
+        if (!row.count) continue;
+        sumD += row.base * row.count;
+        sumPts += row.points * row.count;
+        rowsHtml += '<tr><td>' + roleNames[i] + ' × ' + row.count + '</td><td>' + row.base + 'D</td><td>' + row.points + '</td><td>' + (row.hp ? row.hp : '—') + '</td></tr>';
+      }
+      $('out').innerHTML =
+        '<div class="hero">单只 BOSS 基准　<strong>' + calc.total + 'D ＋ ' + calc.feat + ' 点专长</strong>' +
+        '<div class="sub">模板最高 ' + LEVELS[calc.grade] + (r >= 5103 ? '（更高等级另推）' : '') + '　·　总权重 ' + calc.weight + '　·　' + calc.discount + '</div></div>' +
+        '<div class="card" style="padding:10px 14px"><b>分配结果（每只怪单独看，未扣模板）</b>' +
+        '<table class="data-tbl" style="margin-top:4px"><tr><th>阵容</th><th>每只特性</th><th>专长点</th><th>生命/1D</th></tr>' + rowsHtml + '</table>' +
+        '<p style="margin-top:6px">合计 <b>' + sumD + 'D</b> 特，<b>' + sumPts + '</b> 点专长。<small class="muted">特性向下取整，专长逐只向上取整；杂兵按 1D=2 血。</small></p></div>';
+
+      var roster = buildRoster(calc);
+      currentCtx = { n: n, r: r, counts: counts, calc: calc, grade: calc.grade, roster: roster };
+      var found = false;
+      for (i = 0; i < roster.length; i++) {
+        ensureMonster(roster[i]);
+        if (roster[i].key === appState.activeSlotKey) found = true;
+      }
+      if (!found) appState.activeSlotKey = roster[0].key;
+      renderRoster();
+      renderActiveEditor();
+      trySaveStorage();
+    } catch (e) {
+      $('err').innerHTML = esc(e.message || String(e));
+      currentCtx = null;
+      $('rosterBar').innerHTML = '';
+      $('editorBody').innerHTML = '<div class="card empty-hint">请在上方填写合法的玩家人数与阵容数量（总权重 1～12）。</div>';
+    } finally {
+      runningBudget = false;
+    }
+  }
+
+  /* -------------------- 阵容按钮与隐藏草稿保护 -------------------- */
+  function renderRoster() {
+    if (!currentCtx) return;
+    var bar = $('rosterBar');
+    bar.innerHTML = '';
+    var activeMap = {}, i;
+    for (i = 0; i < currentCtx.roster.length; i++) {
+      (function (slot) {
+        activeMap[slot.key] = true;
+        var mon = ensureMonster(slot);
+        var sum = calcMonsterSummary(slot, mon, currentCtx);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'roster-pill' + (slot.key === appState.activeSlotKey ? ' active' : '') + (sum.isOver ? ' over' : '');
+        btn.setAttribute('data-slot-key', slot.key);
+        var title = trimStr(mon.name) || slot.defaultTitle;
+        var stTxt = sum.isOver ? ('超支 ' + fmtNum(-sum.remainD) + 'D') : ('余 ' + fmtNum(sum.remainD) + 'D');
+        btn.innerHTML = '<span>' + esc(title) + '</span><span class="stat">' + esc(stTxt) + '</span>';
+        btn.onclick = function () {
+          appState.activeSlotKey = slot.key;
+          renderRoster();
+          renderActiveEditor();
+          trySaveStorage();
+        };
+        bar.appendChild(btn);
+      })(currentCtx.roster[i]);
+    }
+
+    var hiddenKeys = [], k;
+    for (k in appState.monsters) {
+      if (appState.monsters.hasOwnProperty(k) && !activeMap[k] && monsterHasContent(appState.monsters[k])) {
+        hiddenKeys.push(k);
+      }
+    }
+    var hbar = $('hiddenDraftsBar');
+    if (hiddenKeys.length > 0) {
+      var names = [];
+      for (i = 0; i < hiddenKeys.length; i++) {
+        names.push(trimStr(appState.monsters[hiddenKeys[i]].name) || hiddenKeys[i]);
+      }
+      hbar.style.display = 'block';
+      hbar.innerHTML = '另有 <b>' + hiddenKeys.length + '</b> 份阵容外暂存草稿未丢失（' + esc(names.join('、')) + '）— 调回对应数量即可恢复。 ' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="btnPurgeHidden">清理阵容外暂存</button>';
+      $('btnPurgeHidden').onclick = function () {
+        if (!window.confirm('确认删除当前阵容之外的暂存草稿？当前阵容内的怪物不受影响。')) return;
+        for (var j = 0; j < hiddenKeys.length; j++) delete appState.monsters[hiddenKeys[j]];
+        renderRoster();
+        trySaveStorage();
+        showStatus('已清理阵容外暂存草稿');
+      };
+    } else {
+      hbar.style.display = 'none';
+    }
+  }
+
+  /* -------------------- 主编辑区渲染 -------------------- */
+  function renderActiveEditor() {
+    var pair = getActivePair();
+    if (!pair) return;
+    var slot = pair.slot, monster = pair.monster;
+    var sum = calcMonsterSummary(slot, monster, currentCtx);
+    var tplOpts = '', i;
+    for (i = 0; i < LEVELS.length; i++) {
+      var tag = (i === currentCtx.grade) ? '（最高推荐）'
+        : ((slot.role !== 'boss' && i === Math.max(0, currentCtx.grade - 1)) ? '（低一级可选）'
+        : (i > currentCtx.grade ? '（超限）' : ''));
+      tplOpts += '<option value="' + i + '"' + (sum.tplTier === i ? ' selected' : '') + '>' + LEVELS[i] + '级模板' + tag + '</option>';
+    }
+
+    $('editorBody').innerHTML =
+      '<div id="hudWrap"></div>' +
+
+      '<div class="card">' +
+      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>① 基础身份、生物模板与专长</h2></td><td class="right"><small>' + esc(slot.defaultTitle) + ' · 分配 ' + slot.base + 'D 特 / ' + slot.points + ' 专长</small></td></tr></table></div>' +
+      '  <table class="form-tbl"><tr>' +
+      '    <td style="width:45%"><label class="fld">怪物名称<input id="monName" type="text" value="' + esc(monster.name) + '" placeholder="如：无影检票员"></label></td>' +
+      '    <td style="width:55%"><label class="fld">定位与风格备注<input id="monRoleNote" type="text" value="' + esc(monster.roleNote) + '" placeholder="如：高机动狙击首领 / 前排护卫"></label></td>' +
+      '  </tr></table>' +
+      '  <table class="form-tbl"><tr>' +
+      '    <td style="width:34%"><label class="fld">生物模板等级<select id="monTplTier">' + tplOpts + '</select></label></td>' +
+      '    <td style="width:33%"><label class="fld">模板扣费（D特）<span class="hint" id="monTplCostHint">留空默认 ' + BIO_TPL_DEFAULT_D[sum.tplTier] + 'D</span><input id="monTplCost" type="text" value="' + esc(monster.tplCostOverride) + '"></label></td>' +
+      '    <td style="width:33%"><label class="fld">专长与D特互换<span class="hint">正=卖专长，负=买专长</span><input id="monFeatEx" type="text" value="' + (monster.featExchange || 0) + '"></label></td>' +
+      '  </tr></table>' +
+      '  <div class="check-row"><label><input type="checkbox" id="monUseTpl"' + (monster.useTemplate ? ' checked' : '') + '>购买生物模板（按《模板》实扣2同级特）</label><span class="muted" id="featAvailNote"></span></div>' +
+      '  <div class="tpl-ref" id="tplRefBox"></div>' +
+      '  <label class="fld" style="margin-top:8px">战斗专长清单（ST手填，按前提购买，不买建卡专长）<textarea id="monFeatNotes" rows="2">' + esc(monster.featNotes) + '</textarea></label>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>② 生命值分配</h2></td><td class="right"><small id="hpSuggestTag"></small></td></tr></table></div>' +
+      '  <table class="form-tbl"><tr>' +
+      '    <td style="width:33.3%"><label class="fld">投入生命（D特）<input id="monHpD" type="text" value="' + (monster.hpD || 0) + '"></label></td>' +
+      '    <td style="width:33.3%"><label class="fld">每 1D 加生命上限<span class="hint" id="monHpPerDHint">留空自动 ' + sum.autoHpPerD + ' 点</span><input id="monHpPerD" type="text" value="' + esc(monster.hpPerDOverride) + '"></label></td>' +
+      '    <td style="width:33.3%"><label class="fld">预计新增生命上限<input id="monHpGainRead" type="text" readonly value="+' + sum.hpGain + ' 点" style="font-weight:bold"></label></td>' +
+      '  </tr></table>' +
+      '  <small class="muted">1.293：BOSS 1D=2×人数；精英再除以精英数向下取整（最低2）；杂兵 1D=2。固定快疗与临时生命按原价 1D 记入下方“基础数据”。</small>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>③ 基础数据与常驻特性 <small id="statSumTag"></small></h2></td><td class="right"><button type="button" class="btn btn-sm" id="btnAddStat">+ 添加基础数据 / 常驻项</button></td></tr></table></div>' +
+      '  <div id="statsList"></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>④ 物品与装备 <small id="itemSumTag"></small></h2></td><td class="right"><button type="button" class="btn btn-sm" id="btnAddDropWeapon">+ 可掉落武器</button><button type="button" class="btn btn-sm" id="btnAddItem">+ 添加物品/装备</button></td></tr></table></div>' +
+      '  <div id="itemsList"></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>⑤ 自制技能（1.293 自动推能耗、补正与模板封顶） <small id="skillSumTag"></small></h2></td><td class="right"><button type="button" class="btn btn-pri btn-sm" id="btnAddAttackSkill">+ 攻击招式</button><button type="button" class="btn btn-sm" id="btnAddBuffSkill">+ BUFF / 功能技</button></td></tr></table></div>' +
+      '  <div id="skillsList"></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>⑥ 纯文本怪卡预览（可直接复制发团）</h2></td><td class="right"><button type="button" class="btn btn-sm" id="btnSelectPreview">全选预览框</button><button type="button" class="btn btn-pri btn-sm" id="btnCopyPreview">一键复制</button></td></tr></table></div>' +
+      '  <textarea id="exportPreview" class="preview-box" readonly></textarea>' +
+      '</div>';
+
+    bindBasicEvents();
+    renderStatsList();
+    renderItemsList();
+    renderSkillsList();
+    updateLiveMetrics();
+  }
+
+  function bindBasicEvents() {
+    var pair = getActivePair();
+    var slot = pair.slot, monster = pair.monster;
+    bindTextChange($('monName'), function () { monster.name = this.value; updateLiveMetrics(); trySaveStorage(); });
+    bindTextChange($('monRoleNote'), function () { monster.roleNote = this.value; updateExportPreview(); trySaveStorage(); });
+    $('monTplTier').onchange = function () {
+      monster.tplTier = Number(this.value);
+      updateLiveMetrics();
+      renderItemsList();
+      renderSkillsList();
+      trySaveStorage();
+    };
+    bindTextChange($('monTplCost'), function () { monster.tplCostOverride = trimStr(this.value); updateLiveMetrics(); trySaveStorage(); });
+    $('monUseTpl').onclick = function () { monster.useTemplate = this.checked; updateLiveMetrics(); trySaveStorage(); };
+    bindTextChange($('monFeatEx'), function () { monster.featExchange = trimStr(this.value) === '' ? 0 : Number(this.value); updateLiveMetrics(); trySaveStorage(); });
+    bindTextChange($('monFeatNotes'), function () { monster.featNotes = this.value; updateExportPreview(); trySaveStorage(); });
+    bindTextChange($('monHpD'), function () { monster.hpD = trimStr(this.value) === '' ? 0 : Number(this.value); updateLiveMetrics(); trySaveStorage(); });
+    bindTextChange($('monHpPerD'), function () { monster.hpPerDOverride = trimStr(this.value); updateLiveMetrics(); trySaveStorage(); });
+
+    $('btnAddStat').onclick = function () {
+      monster.stats.push(makeDefaultStat());
+      renderStatsList(); updateLiveMetrics(); trySaveStorage();
+    };
+    $('btnAddDropWeapon').onclick = function () {
+      var sum = calcMonsterSummary(slot, monster, currentCtx);
+      var it = makeDefaultItem(Math.min(5, sum.tplTier));
+      it.kind = 'weapon'; it.droppable = true;
+      monster.items.push(it);
+      renderItemsList(); updateLiveMetrics(); trySaveStorage();
+    };
+    $('btnAddItem').onclick = function () {
+      var sum = calcMonsterSummary(slot, monster, currentCtx);
+      monster.items.push(makeDefaultItem(Math.min(5, sum.tplTier)));
+      renderItemsList(); updateLiveMetrics(); trySaveStorage();
+    };
+    $('btnAddAttackSkill').onclick = function () {
+      monster.skills.push(makeDefaultSkill('attack'));
+      renderSkillsList(); updateLiveMetrics(); trySaveStorage();
+    };
+    $('btnAddBuffSkill').onclick = function () {
+      monster.skills.push(makeDefaultSkill('buff'));
+      renderSkillsList(); updateLiveMetrics(); trySaveStorage();
+    };
+    $('btnSelectPreview').onclick = function () {
+      var el = $('exportPreview');
+      if (el) { el.focus(); el.select(); showStatus('已全选，按 Ctrl+C 复制'); }
+    };
+    $('btnCopyPreview').onclick = function () {
+      copyText($('exportPreview').value, '已复制当前怪卡');
+    };
+  }
+
+  /* -------------------- 列表渲染 -------------------- */
+  function renderStatsList() {
+    var monster = getActivePair().monster;
+    var box = $('statsList');
+    if (!monster.stats.length) {
+      box.innerHTML = '<div class="empty-hint">暂无基础数据项。可点右上按钮添加：防御/DR/抗力、攻击/先攻/移速、快疗/临时生命、常驻被动或现成资源。</div>';
+      return;
+    }
+    var cats = ['防御', '攻击与机动', '恢复与续航', '常驻被动', '现成资源', '其他'];
+    var html = '', i, j;
+    for (i = 0; i < monster.stats.length; i++) {
+      var st = monster.stats[i];
+      var cOpts = '';
+      for (j = 0; j < cats.length; j++) {
+        cOpts += '<option value="' + cats[j] + '"' + (st.cat === cats[j] ? ' selected' : '') + '>' + cats[j] + '</option>';
+      }
+      html +=
+        '<div class="entry-card">' +
+        '  <table class="sec-head-tbl" style="margin-bottom:5px"><tr><td><span class="badge">基础项 #' + (i + 1) + '</span></td><td class="right"><button type="button" class="btn btn-del btn-sm" data-del-stat="' + st.id + '">删除</button></td></tr></table>' +
+        '  <table class="form-tbl"><tr>' +
+        '    <td style="width:22%"><label class="fld">分类<select data-st-f="cat" data-st-id="' + st.id + '">' + cOpts + '</select></label></td>' +
+        '    <td style="width:36%"><label class="fld">名称<input type="text" data-st-f="name" data-st-id="' + st.id + '" value="' + esc(st.name) + '" placeholder="如：基础防御+9 / 快疗3"></label></td>' +
+        '    <td style="width:20%"><label class="fld">基础投入（D特）<input type="text" data-st-f="costD" data-st-id="' + st.id + '" value="' + (st.costD || 0) + '"></label></td>' +
+        '    <td style="width:22%"><label class="fld">实扣预算<input type="text" readonly id="st_eff_' + st.id + '" value="" style="font-weight:bold"></label></td>' +
+        '  </tr></table>' +
+        '  <div class="check-row"><label><input type="checkbox" data-st-f="scaleByPlayers" data-st-id="' + st.id + '"' + (st.scaleByPlayers ? ' checked' : '') + '>按生命上限挂钩能力：价格 × 玩家人数（复活/回满血/传耐翻倍等；固定快疗/临时生命勿勾）</label></div>' +
+        '  <label class="fld">效果备注（ST手填）<input type="text" data-st-f="note" data-st-id="' + st.id + '" value="' + esc(st.note) + '" placeholder="如：1D=3防，3D得9点天生防御"></label>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+
+    var dels = findByAttr(box, 'data-del-stat');
+    for (i = 0; i < dels.length; i++) {
+      (function (btn) {
+        btn.onclick = function () {
+          var id = btn.getAttribute('data-del-stat');
+          var next = [];
+          for (var k = 0; k < monster.stats.length; k++) if (monster.stats[k].id !== id) next.push(monster.stats[k]);
+          monster.stats = next;
+          renderStatsList(); updateLiveMetrics(); trySaveStorage();
+        };
+      })(dels[i]);
+    }
+    var flds = findByAttr(box, 'data-st-f');
+    for (i = 0; i < flds.length; i++) {
+      (function (el) {
+        var handler = function () {
+          var id = el.getAttribute('data-st-id'), f = el.getAttribute('data-st-f');
+          for (var k = 0; k < monster.stats.length; k++) {
+            if (monster.stats[k].id === id) {
+              monster.stats[k][f] = el.type === 'checkbox' ? el.checked : (f === 'costD' ? (el.value === '' ? 0 : Number(el.value)) : el.value);
+              break;
+            }
+          }
+          updateLiveMetrics(); trySaveStorage();
+        };
+        if (el.type === 'checkbox') el.onclick = handler;
+        else if (el.tagName === 'SELECT') el.onchange = handler;
+        else bindTextChange(el, handler);
+      })(flds[i]);
+    }
+    updateStatDisplays();
+  }
+
+  function renderItemsList() {
+    var monster = getActivePair().monster;
+    var box = $('itemsList');
+    if (!monster.items.length) {
+      box.innerHTML = '<div class="empty-hint">暂无物品或装备。可掉落占槽装备的 +1 优待特与武器/盔甲/盾牌模板均按怪物模板封顶，超额投入 1:1 进自由特性；非战利品严格 1:1 无模板。</div>';
+      return;
+    }
+    var kinds = [
+      ['weapon', '武器（带模板）'],
+      ['armor', '盔甲（带模板）'],
+      ['shield', '盾牌（带模板）'],
+      ['gear', '占槽常规装备（+1特）'],
+      ['slotless', '无槽位物品（无优待）'],
+      ['consumable', '消耗品（按场景1次）']
+    ];
+    var html = '', i, j;
+    for (i = 0; i < monster.items.length; i++) {
+      var it = monster.items[i];
+      var kOpts = '', gOpts = '';
+      for (j = 0; j < kinds.length; j++) {
+        kOpts += '<option value="' + kinds[j][0] + '"' + (it.kind === kinds[j][0] ? ' selected' : '') + '>' + kinds[j][1] + '</option>';
+      }
+      for (j = 0; j < ITEM_STD_LABEL.length; j++) {
+        gOpts += '<option value="' + j + '"' + (Number(it.grade) === j ? ' selected' : '') + '>' + ITEM_STD_LABEL[j] + '</option>';
+      }
+      html +=
+        '<div class="entry-card">' +
+        '  <table class="sec-head-tbl" style="margin-bottom:5px"><tr><td><span class="badge">物品 #' + (i + 1) + '</span><span class="badge badge-cap" id="it_cap_' + it.id + '" style="display:none">优待/模板已封顶</span></td><td class="right"><button type="button" class="btn btn-del btn-sm" data-del-item="' + it.id + '">删除</button></td></tr></table>' +
+        '  <table class="form-tbl"><tr>' +
+        '    <td style="width:28%"><label class="fld">物品名称<input type="text" data-it-f="name" data-it-id="' + it.id + '" value="' + esc(it.name) + '" placeholder="如：星辉战镰"></label></td>' +
+        '    <td style="width:25%"><label class="fld">类别<select data-it-f="kind" data-it-id="' + it.id + '">' + kOpts + '</select></label></td>' +
+        '    <td style="width:25%"><label class="fld">物品支线等级<select data-it-f="grade" data-it-id="' + it.id + '">' + gOpts + '</select></label></td>' +
+        '    <td style="width:22%"><label class="fld">投入 D 特<span class="hint">留空标准价</span><input type="text" data-it-f="customCostD" data-it-id="' + it.id + '" value="' + esc(it.customCostD) + '" placeholder="自动"></label></td>' +
+        '  </tr></table>' +
+        '  <div class="check-row">' +
+        '    <label><input type="checkbox" data-it-f="droppable" data-it-id="' + it.id + '"' + (it.droppable ? ' checked' : '') + '>可掉落战利品（不勾则为非战利品 1:1 换特）</label>' +
+        '    <label><input type="checkbox" data-it-f="scoreDouble" data-it-id="' + it.id + '"' + (it.scoreDouble ? ' checked' : '') + '>分数翻倍（+1特）</label>' +
+        '    <label><input type="checkbox" data-it-f="branchDouble" data-it-id="' + it.id + '"' + (it.branchDouble ? ' checked' : '') + '>支线翻倍（+2特）</label>' +
+        '  </div>' +
+        '  <div class="calc-strip" id="it_sum_' + it.id + '"></div>' +
+        '  <label class="fld">物品属性、模板点数分配与特性备注（ST手填）<textarea rows="2" data-it-f="note" data-it-id="' + it.id + '" placeholder="如：武器伤害37L（模板1L+点数36L），破甲12，【魔法】...">' + esc(it.note) + '</textarea></label>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+
+    var dels = findByAttr(box, 'data-del-item');
+    for (i = 0; i < dels.length; i++) {
+      (function (btn) {
+        btn.onclick = function () {
+          var id = btn.getAttribute('data-del-item'), next = [];
+          for (var k = 0; k < monster.items.length; k++) if (monster.items[k].id !== id) next.push(monster.items[k]);
+          monster.items = next;
+          renderItemsList(); updateLiveMetrics(); trySaveStorage();
+        };
+      })(dels[i]);
+    }
+    var flds = findByAttr(box, 'data-it-f');
+    for (i = 0; i < flds.length; i++) {
+      (function (el) {
+        var handler = function () {
+          var id = el.getAttribute('data-it-id'), f = el.getAttribute('data-it-f');
+          for (var k = 0; k < monster.items.length; k++) {
+            if (monster.items[k].id === id) {
+              if (el.type === 'checkbox') monster.items[k][f] = el.checked;
+              else if (f === 'grade') monster.items[k][f] = Number(el.value);
+              else if (f === 'customCostD') monster.items[k][f] = trimStr(el.value);
+              else monster.items[k][f] = el.value;
+              break;
+            }
+          }
+          updateLiveMetrics(); trySaveStorage();
+        };
+        if (el.type === 'checkbox') el.onclick = handler;
+        else if (el.tagName === 'SELECT') el.onchange = handler;
+        else bindTextChange(el, handler);
+      })(flds[i]);
+    }
+    updateItemDisplays();
+  }
+
+  function renderSkillsList() {
+    var monster = getActivePair().monster;
+    var box = $('skillsList');
+    if (!monster.skills.length) {
+      box.innerHTML = '<div class="empty-hint">暂无自制技能。点右上按钮新增，输入投入 D 特后自动按 1.293 推算效果等级、模板封顶、能耗与实际可用特性。</div>';
+      return;
+    }
+    var actions = [
+      ['standard', '标准动作'], ['move', '移动动作'], ['swift', '迅捷动作'],
+      ['reflex', '反射动作（-1特）'], ['free', '自由动作（-1特）'], ['none', '无需动作（-2特）'], ['passive', '被动/常驻']
+    ];
+    var durations = [
+      ['instant', '立即（攻+1 / BUFF+2）'], ['instantAttached', '附带行为立即（+1）'],
+      ['r1_5', '1～5轮（+1）'], ['r6_10', '6～10轮（+2次级）'], ['r11_20', '11～20轮（+1次级）'],
+      ['m5', '5分钟（默认 0）'], ['long', '购买长持续（-1，禁动作特）']
+    ];
+    var sustains = [
+      ['none', '无引导维持'], ['swift', '引导维持：迅捷（+1次级）'],
+      ['move', '引导维持：移动（+1同级）'], ['standard', '引导维持：标准（+2同级）']
+    ];
+    var html = '', i, j;
+    for (i = 0; i < monster.skills.length; i++) {
+      var sk = monster.skills[i];
+      var aOpts = '', dOpts = '', pOpts = '', sOpts = '';
+      for (j = 0; j < actions.length; j++) aOpts += '<option value="' + actions[j][0] + '"' + (sk.action === actions[j][0] ? ' selected' : '') + '>' + actions[j][1] + '</option>';
+      for (j = 0; j < durations.length; j++) dOpts += '<option value="' + durations[j][0] + '"' + (sk.duration === durations[j][0] ? ' selected' : '') + '>' + durations[j][1] + '</option>';
+      for (j = 0; j < ENERGY_KEYS.length; j++) {
+        var ek = ENERGY_KEYS[j];
+        pOpts += '<option value="' + ek + '"' + (sk.payMode === ek ? ' selected' : '') + '>' + ENERGY_TABLE[ek].label + '</option>';
+      }
+      for (j = 0; j < sustains.length; j++) sOpts += '<option value="' + sustains[j][0] + '"' + (sk.sustainAction === sustains[j][0] ? ' selected' : '') + '>' + sustains[j][1] + '</option>';
+
+      html +=
+        '<div class="entry-card">' +
+        '  <table class="sec-head-tbl" style="margin-bottom:5px"><tr><td><span class="badge">技能 #' + (i + 1) + '</span><span class="badge" id="sk_eb_' + sk.id + '"></span><span class="badge badge-cap" id="sk_cb_' + sk.id + '" style="display:none">补正已封顶</span></td><td class="right"><button type="button" class="btn btn-ghost btn-sm" data-dup-skill="' + sk.id + '">复制</button><button type="button" class="btn btn-del btn-sm" data-del-skill="' + sk.id + '">删除</button></td></tr></table>' +
+        '  <table class="form-tbl"><tr>' +
+        '    <td style="width:28%"><label class="fld">技能名称<input type="text" data-sk-f="name" data-sk-id="' + sk.id + '" value="' + esc(sk.name) + '" placeholder="如：裂空斩 / 封车领域"></label></td>' +
+        '    <td style="width:20%"><label class="fld">投入基础（D特）<input type="text" data-sk-f="baseD" data-sk-id="' + sk.id + '" value="' + (sk.baseD || 0) + '"></label></td>' +
+        '    <td style="width:26%"><label class="fld">技能类型<select data-sk-f="category" data-sk-id="' + sk.id + '"><option value="attack"' + (sk.category === 'attack' ? ' selected' : '') + '>攻击行为（含检定治疗）</option><option value="buff"' + (sk.category === 'buff' ? ' selected' : '') + '>非攻击 / BUFF / 功能</option></select></label></td>' +
+        '    <td style="width:26%"><label class="fld">动作<select data-sk-f="action" data-sk-id="' + sk.id + '">' + aOpts + '</select></label></td>' +
+        '  </tr><tr>' +
+        '    <td><label class="fld">持续时间<select data-sk-f="duration" data-sk-id="' + sk.id + '">' + dOpts + '</select></label></td>' +
+        '    <td><label class="fld">支付方式（能耗）<select data-sk-f="payMode" data-sk-id="' + sk.id + '">' + pOpts + '</select></label></td>' +
+        '    <td><label class="fld">引导维持动作<select data-sk-f="sustainAction" data-sk-id="' + sk.id + '">' + sOpts + '</select></label></td>' +
+        '    <td><label class="fld">手动微调补正（D特）<span class="hint">未定项</span><input type="text" data-sk-f="manualModD" data-sk-id="' + sk.id + '" value="' + (sk.manualModD || 0) + '"></label></td>' +
+        '  </tr></table>' +
+        '  <div class="check-row">' +
+        '    <label><input type="checkbox" data-sk-f="callsOtherStyle" data-sk-id="' + sk.id + '"' + (sk.callsOtherStyle ? ' checked' : '') + '>调用其他招式（不领招式特）</label>' +
+        '    <label><input type="checkbox" data-sk-f="isActionBuff" data-sk-id="' + sk.id + '"' + (sk.isActionBuff ? ' checked' : '') + '>获得动作类 BUFF（按《复杂特性计算》不领动作特）</label>' +
+        '  </div>' +
+        '  <div id="sk_cpw_' + sk.id + '" style="margin-bottom:5px;display:' + (sk.payMode === 'custom' ? 'block' : 'none') + '">' +
+        '    <label class="fld">自定义支付说明<input type="text" data-sk-f="customPayText" data-sk-id="' + sk.id + '" value="' + esc(sk.customPayText) + '" placeholder="如：消耗特殊刻度2点"></label>' +
+        '  </div>' +
+        '  <div class="calc-strip" id="sk_sum_' + sk.id + '"></div>' +
+        '  <label class="fld">效果细节（ST手填：射程、范围、目标、DP/伤害/豁免与特殊机制）<textarea rows="3" data-sk-f="detail" data-sk-id="' + sk.id + '" placeholder="如：射程等同于武器射程，对目标进行一次远程攻击，获得…">' + esc(sk.detail) + '</textarea></label>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+
+    var dels = findByAttr(box, 'data-del-skill');
+    for (i = 0; i < dels.length; i++) {
+      (function (btn) {
+        btn.onclick = function () {
+          var id = btn.getAttribute('data-del-skill'), next = [];
+          for (var k = 0; k < monster.skills.length; k++) if (monster.skills[k].id !== id) next.push(monster.skills[k]);
+          monster.skills = next;
+          renderSkillsList(); updateLiveMetrics(); trySaveStorage();
+        };
+      })(dels[i]);
+    }
+    var dups = findByAttr(box, 'data-dup-skill');
+    for (i = 0; i < dups.length; i++) {
+      (function (btn) {
+        btn.onclick = function () {
+          var id = btn.getAttribute('data-dup-skill');
+          for (var k = 0; k < monster.skills.length; k++) {
+            if (monster.skills[k].id === id) {
+              var o = monster.skills[k], copy = {};
+              for (var prop in o) if (o.hasOwnProperty(prop)) copy[prop] = o[prop];
+              copy.id = uid('sk');
+              copy.name = o.name ? (o.name + '（副本）') : '';
+              monster.skills.push(copy);
+              break;
+            }
+          }
+          renderSkillsList(); updateLiveMetrics(); trySaveStorage();
+        };
+      })(dups[i]);
+    }
+    var flds = findByAttr(box, 'data-sk-f');
+    for (i = 0; i < flds.length; i++) {
+      (function (el) {
+        var handler = function () {
+          var id = el.getAttribute('data-sk-id'), f = el.getAttribute('data-sk-f');
+          for (var k = 0; k < monster.skills.length; k++) {
+            if (monster.skills[k].id === id) {
+              if (el.type === 'checkbox') monster.skills[k][f] = el.checked;
+              else if (f === 'baseD' || f === 'manualModD') monster.skills[k][f] = el.value === '' ? 0 : Number(el.value);
+              else monster.skills[k][f] = el.value;
+              if (f === 'payMode') {
+                var w = $('sk_cpw_' + id);
+                if (w) w.style.display = (monster.skills[k].payMode === 'custom') ? 'block' : 'none';
+              }
+              break;
+            }
+          }
+          updateLiveMetrics(); trySaveStorage();
+        };
+        if (el.type === 'checkbox') el.onclick = handler;
+        else if (el.tagName === 'SELECT') el.onchange = handler;
+        else bindTextChange(el, handler);
+      })(flds[i]);
+    }
+    updateSkillDisplays();
+  }
+
+  /* -------------------- 局部刷新（不丢输入焦点） -------------------- */
+  function updateStatDisplays() {
+    var pair = getActivePair();
+    if (!pair) return;
+    var sum = calcMonsterSummary(pair.slot, pair.monster, currentCtx);
+    for (var i = 0; i < sum.statDetails.length; i++) {
+      var st = sum.statDetails[i];
+      var el = $('st_eff_' + st.id);
+      if (el) el.value = fmtNum(st.effCostD) + 'D' + (st.scaleByPlayers ? ('（×' + currentCtx.n + '人）') : '');
+    }
+    if ($('statSumTag')) $('statSumTag').innerHTML = '（共 ' + fmtNum(sum.statsD) + 'D）';
+  }
+
+  function updateItemDisplays() {
+    var pair = getActivePair();
+    if (!pair) return;
+    var sum = calcMonsterSummary(pair.slot, pair.monster, currentCtx);
+    for (var i = 0; i < sum.itemDetails.length; i++) {
+      var row = sum.itemDetails[i], it = row.item, c = row.calc;
+      var capEl = $('it_cap_' + it.id);
+      if (capEl) capEl.style.display = c.capped ? 'inline-block' : 'none';
+      var box = $('it_sum_' + it.id);
+      if (box) {
+        var html = '实扣预算：<strong>' + fmtNum(c.costD) + 'D</strong>（标准价 ' + fmtNum(c.stdCost) + 'D）　·　物品等级：<strong>' + LEVELS[c.grade] + '级</strong>　·　可用自由特性：<strong>' + esc(c.availText) + '</strong>';
+        if (c.tplNote) html += '<br>装备模板：<strong>' + esc(c.tplNote) + '</strong>';
+        if (c.warnings.length) {
+          var wArr = [];
+          for (var j = 0; j < c.warnings.length; j++) wArr.push(esc(c.warnings[j]));
+          html += '<div style="color:#8a5308;margin-top:3px">' + wArr.join('；') + '</div>';
+        }
+        box.innerHTML = html;
+      }
+    }
+    if ($('itemSumTag')) $('itemSumTag').innerHTML = '（共 ' + fmtNum(sum.itemsD) + 'D）';
+  }
+
+  function updateSkillDisplays() {
+    var pair = getActivePair();
+    if (!pair) return;
+    var sum = calcMonsterSummary(pair.slot, pair.monster, currentCtx);
+    for (var i = 0; i < sum.skillDetails.length; i++) {
+      var row = sum.skillDetails[i], sk = row.skill, c = row.calc;
+      var eb = $('sk_eb_' + sk.id);
+      if (eb) eb.innerHTML = LEVELS[c.effectTier] + '级效果 · 补正按' + LEVELS[c.capTier] + '级';
+      var cb = $('sk_cb_' + sk.id);
+      if (cb) cb.style.display = c.isCapped ? 'inline-block' : 'none';
+      var box = $('sk_sum_' + sk.id);
+      if (box) {
+        var bArr = [], nArr = [], j;
+        for (j = 0; j < c.breakdown.length; j++) bArr.push(esc(c.breakdown[j]));
+        for (j = 0; j < c.notes.length; j++) nArr.push(esc(c.notes[j]));
+        var html =
+          '全卡实扣：<strong>' + fmtNum(c.baseD) + 'D</strong>　｜　自动能耗：<strong>' + esc(c.autoEnergyText) + '</strong>　｜　补正合计：<strong>' + (c.totalModD >= 0 ? '+' : '') + fmtNum(c.totalModD) + 'D</strong>　｜　实际可用特性：<strong>' + fmtNum(c.usableD) + 'D</strong>' +
+          '<br><span class="muted">明细：' + bArr.join(' ｜ ') + '（补正不再重新定级）</span>';
+        if (nArr.length) html += '<div style="color:#8a5308;margin-top:3px">' + nArr.join(' ') + '</div>';
+        box.innerHTML = html;
+      }
+    }
+    if ($('skillSumTag')) $('skillSumTag').innerHTML = '（全卡投入共 ' + fmtNum(sum.skillsD) + 'D）';
+  }
+
+  var updatingMetrics = false;
+  function updateLiveMetrics() {
+    if (updatingMetrics) return;
+    updatingMetrics = true;
+    try {
+      var pair = getActivePair();
+      if (!pair) return;
+      var slot = pair.slot, monster = pair.monster;
+      var sum = calcMonsterSummary(slot, monster, currentCtx);
+      var title = trimStr(monster.name) || slot.defaultTitle;
+      var remainLbl = sum.isOver ? ('超支 ' + fmtNum(-sum.remainD) + 'D！') : ('剩余 ' + fmtNum(sum.remainD) + 'D');
+      var warnHtml = '', i;
+      for (i = 0; i < sum.warnings.length; i++) {
+        warnHtml += '<div class="alert alert-warn">提示：' + esc(sum.warnings[i]) + '</div>';
+      }
+      var featExStr = sum.featEx ? (sum.featEx > 0 ? (' - 卖出' + sum.featEx) : (' + 购入' + (-sum.featEx))) : '';
+      $('hudWrap').innerHTML =
+        '<div class="hud' + (sum.isOver ? ' over' : '') + '">' +
+        '  <table class="hud-top"><tr><td class="hud-title">' + esc(title) + ' <span style="font-weight:normal;font-size:13px">（' + esc(slot.roleLabel) + ' · ' + LEVELS[sum.tplTier] + '级模板）</span></td><td class="hud-remain">' + esc(remainLbl) + '</td></tr></table>' +
+        '  <table class="hud-grid"><tr>' +
+        '    <td>可支配总特<b>' + fmtNum(sum.totalBudgetD) + 'D</b></td>' +
+        '    <td>已用总特<b>' + fmtNum(sum.spentD) + 'D</b></td>' +
+        '    <td>模板扣费<b>' + fmtNum(sum.tplCostD) + 'D</b></td>' +
+        '    <td>生命投入<b>' + fmtNum(sum.hpD) + 'D</b></td>' +
+        '    <td>基础/物品<b>' + fmtNum(round2(sum.statsD + sum.itemsD)) + 'D</b></td>' +
+        '    <td>技能投入<b>' + fmtNum(sum.skillsD) + 'D</b></td>' +
+        '  </tr></table>' +
+        '  <div class="hud-note">可用战斗专长：<b>' + sum.availFeats + '</b> 点（分配 ' + slot.points + featExStr + '）　·　生命上限新增：<b>+' + sum.hpGain + '</b>（' + fmtNum(sum.hpPerD) + '点/D）　·　怪物不可加限次换特；表内每影片1次按每场景1次（×3）计</div>' +
+        '</div>' +
+        (sum.isOver ? ('<div class="alert alert-err">当前怪物已超支 ' + fmtNum(-sum.remainD) + 'D，请削减投入或出售专长点（1:1）。</div>') : '') +
+        warnHtml;
+
+      var tplInfo = BIO_TPL_INFO[sum.tplTier];
+      if ($('tplRefBox')) {
+        $('tplRefBox').innerHTML = monster.useTemplate
+          ? ('<b>' + LEVELS[sum.tplTier] + '级生物模板速查：</b>属性（' + tplInfo.attr + '）｜ 技能（' + tplInfo.skill + '）<br><span class="muted">' + tplInfo.note + '</span>')
+          : ('<span class="muted">未购买生物模板（扣 0D）。仍按所选 ' + LEVELS[sum.tplTier] + ' 级作为补正与武器模板封顶参考。</span>');
+      }
+      if ($('monTplCostHint')) $('monTplCostHint').innerHTML = '留空默认 ' + BIO_TPL_DEFAULT_D[sum.tplTier] + 'D';
+      if ($('featAvailNote')) $('featAvailNote').innerHTML = '当前可用战斗专长：<b>' + sum.availFeats + '</b> 点';
+      if ($('monHpPerDHint')) $('monHpPerDHint').innerHTML = '留空自动 ' + sum.autoHpPerD + ' 点';
+      if ($('monHpGainRead')) $('monHpGainRead').value = '+' + sum.hpGain + ' 点';
+      if ($('hpSuggestTag')) $('hpSuggestTag').innerHTML = '建议上限 <= ' + sum.hpSuggestMaxD + 'D（' + (sum.tplTier <= 2 ? '1/5' : '1/3') + '）';
+
+      updateStatDisplays();
+      updateItemDisplays();
+      updateSkillDisplays();
+      updateRosterBadgesOnly();
+      updateExportPreview();
+    } finally {
+      updatingMetrics = false;
+    }
+  }
+
+  function updateRosterBadgesOnly() {
+    if (!currentCtx) return;
+    var btns = $('rosterBar').getElementsByTagName('button');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var key = btn.getAttribute('data-slot-key');
+      var slot = null;
+      for (var j = 0; j < currentCtx.roster.length; j++) {
+        if (currentCtx.roster[j].key === key) { slot = currentCtx.roster[j]; break; }
+      }
+      if (!slot) continue;
+      var mon = ensureMonster(slot);
+      var sum = calcMonsterSummary(slot, mon, currentCtx);
+      var title = trimStr(mon.name) || slot.defaultTitle;
+      var stTxt = sum.isOver ? ('超支 ' + fmtNum(-sum.remainD) + 'D') : ('余 ' + fmtNum(sum.remainD) + 'D');
+      btn.className = 'roster-pill' + (slot.key === appState.activeSlotKey ? ' active' : '') + (sum.isOver ? ' over' : '');
+      var spans = btn.getElementsByTagName('span');
+      if (spans.length >= 2) {
+        spans[0].innerHTML = esc(title);
+        spans[1].innerHTML = esc(stTxt);
+      }
+    }
+  }
+
+  /* -------------------- 纯文本导出与 IE/CHM 兼容复制 -------------------- */
+  function formatMonsterText(slot, monster, ctx) {
+    var sum = calcMonsterSummary(slot, monster, ctx);
+    var title = trimStr(monster.name) || slot.defaultTitle;
+    var tplInfo = BIO_TPL_INFO[sum.tplTier];
+    var lines = [], i;
+    lines.push('【' + title + '】（' + slot.roleLabel + ' · ' + LEVELS[sum.tplTier] + '级）');
+    if (trimStr(monster.roleNote)) lines.push('定位：' + trimStr(monster.roleNote));
+    lines.push('预算：分配 ' + slot.base + 'D' + (sum.featEx ? (' ' + (sum.featEx > 0 ? '+' : '') + sum.featEx + 'D（专长兑换） = ' + fmtNum(sum.totalBudgetD) + 'D') : '') + ' ｜ 已用 ' + fmtNum(sum.spentD) + 'D ｜ ' + (sum.isOver ? ('超支 ' + fmtNum(-sum.remainD) + 'D') : ('剩余 ' + fmtNum(sum.remainD) + 'D')));
+    lines.push('模板：' + (monster.useTemplate ? (LEVELS[sum.tplTier] + '级生物模板（扣 ' + fmtNum(sum.tplCostD) + 'D）') : '未买模板（0D）'));
+    if (monster.useTemplate) {
+      lines.push('  属性：' + tplInfo.attr);
+      lines.push('  技能：' + tplInfo.skill);
+    }
+    lines.push('专长：可用 ' + sum.availFeats + ' 点战斗专长' + (trimStr(monster.featNotes) ? ('（' + trimStr(monster.featNotes) + '）') : ''));
+    lines.push('生命：投入 ' + fmtNum(sum.hpD) + 'D -> 新增生命上限 +' + sum.hpGain + ' 点（' + fmtNum(sum.hpPerD) + '点/D）');
+
+    if (sum.statDetails.length) {
+      lines.push('基础数据与常驻（共 ' + fmtNum(sum.statsD) + 'D）：');
+      for (i = 0; i < sum.statDetails.length; i++) {
+        var st = sum.statDetails[i];
+        lines.push('  ' + (i + 1) + '. [' + st.cat + '] ' + (st.name || '未命名') + '：' + fmtNum(st.effCostD) + 'D' + (st.scaleByPlayers ? ('（原' + fmtNum(st.costD) + 'D×' + ctx.n + '人）') : '') + (st.note ? (' —— ' + st.note) : ''));
+      }
+    }
+    if (sum.itemDetails.length) {
+      lines.push('物品与装备（共 ' + fmtNum(sum.itemsD) + 'D）：');
+      for (i = 0; i < sum.itemDetails.length; i++) {
+        var it = sum.itemDetails[i].item, c = sum.itemDetails[i].calc;
+        lines.push('  ' + (i + 1) + '. ' + (it.name || '未命名物品') + '（' + (it.droppable ? '可掉落战利品' : '非战利品') + ' · ' + LEVELS[c.grade] + '级 · 扣' + fmtNum(c.costD) + 'D）');
+        lines.push('     可用：' + c.availText + (c.tplNote ? ('；模板：' + c.tplNote) : ''));
+        if (trimStr(it.note)) lines.push('     备注：' + trimStr(it.note));
+      }
+    }
+    if (sum.skillDetails.length) {
+      lines.push('自制技能（投入共 ' + fmtNum(sum.skillsD) + 'D）：');
+      var actMap = { standard: '标准动作', move: '移动动作', swift: '迅捷动作', reflex: '反射动作', free: '自由动作', none: '无需动作', passive: '被动' };
+      for (i = 0; i < sum.skillDetails.length; i++) {
+        var sk = sum.skillDetails[i].skill, sc = sum.skillDetails[i].calc;
+        var durMap = { instant: '立即', instantAttached: '附带立即', r1_5: '1~5轮', r6_10: '6~10轮', r11_20: '11~20轮', m5: '5分钟', long: '长持续(' + LONG_DUR_TEXT[sc.capTier] + ')' };
+        lines.push('  ' + (i + 1) + '. ' + (sk.name || '未命名招式') + '［' + LEVELS[sc.effectTier] + '级效果｜补正封顶' + LEVELS[sc.capTier] + '级］');
+        lines.push('     动作：' + (actMap[sk.action] || sk.action) + ' ｜ 持续：' + (durMap[sk.duration] || sk.duration) + ' ｜ 能耗：' + sc.autoEnergyText);
+        lines.push('     账目：底特 ' + fmtNum(sc.baseD) + 'D ' + (sc.totalModD >= 0 ? '+' : '') + fmtNum(sc.totalModD) + 'D 补正 = 实际可用 ' + fmtNum(sc.usableD) + 'D');
+        if (trimStr(sk.detail)) lines.push('     效果：' + trimStr(sk.detail).replace(/\r?\n/g, '\n           '));
+      }
+    }
+    return lines.join('\r\n');
+  }
+
+  function formatEncounterText(ctx) {
+    var lines = [];
+    lines.push('=== 圈版 1.293 遭遇怪卡清单 ===');
+    lines.push('玩家：' + ctx.n + ' 人 ｜ 实际人均：' + ctx.r + 'D ｜ 最高模板：' + LEVELS[ctx.grade] + '级');
+    lines.push('阵容：BOSS×' + ctx.counts[0] + '、精英×' + ctx.counts[1] + '、杂兵×' + ctx.counts[2] + '（总权重 ' + ctx.calc.weight + '，' + ctx.calc.discount + '）');
+    lines.push('');
+    var totalSpent = 0, totalBudget = 0, i;
+    for (i = 0; i < ctx.roster.length; i++) {
+      var slot = ctx.roster[i], mon = ensureMonster(slot), sum = calcMonsterSummary(slot, mon, ctx);
+      totalSpent = round2(totalSpent + sum.spentD);
+      totalBudget = round2(totalBudget + sum.totalBudgetD);
+      lines.push(formatMonsterText(slot, mon, ctx));
+      lines.push('----------------------------------------');
+    }
+    lines.push('整场总计：可支配 ' + fmtNum(totalBudget) + 'D ｜ 已用 ' + fmtNum(totalSpent) + 'D');
+    lines.push('奖励参考（1.293）：势均力敌战后建议以敌方总资源（不计XP）约 1/3 估算支线与分数。');
+    return lines.join('\r\n');
+  }
+
+  function updateExportPreview() {
+    var el = $('exportPreview');
+    var pair = getActivePair();
+    if (!el || !pair) return;
+    el.value = formatMonsterText(pair.slot, pair.monster, currentCtx);
+  }
+
+  function copyText(text, okMsg) {
+    if (!text) return;
+    // 1. IE / CHM 原生剪贴板优先
+    try {
+      if (window.clipboardData && window.clipboardData.setData) {
+        if (window.clipboardData.setData('Text', text)) {
+          showStatus(okMsg);
+          return;
+        }
+      }
+    } catch (e1) {}
+    // 2. 现代浏览器 Clipboard API
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showStatus(okMsg); }, function () { fallbackCopy(text, okMsg); });
+        return;
+      }
+    } catch (e2) {}
+    // 3. textarea execCommand 兜底
+    fallbackCopy(text, okMsg);
+  }
+
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      var ok = document.execCommand('copy');
+      showStatus(ok ? okMsg : '自动复制受限，请点“全选预览框”后按 Ctrl+C');
+    } catch (e) {
+      showStatus('自动复制受限，请点“全选预览框”后按 Ctrl+C');
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* -------------------- 顶部按钮绑定与启动 -------------------- */
+  function initActions() {
+    $('btnCopyOne').onclick = function () {
+      var pair = getActivePair();
+      if (pair) copyText(formatMonsterText(pair.slot, pair.monster, currentCtx), '已复制当前怪卡');
+    };
+    $('btnCopyAll').onclick = function () {
+      if (currentCtx) copyText(formatEncounterText(currentCtx), '已复制整场遭遇清单');
+    };
+    $('btnResetOne').onclick = function () {
+      var pair = getActivePair();
+      if (!pair) return;
+      if (!window.confirm('确认重置「' + (trimStr(pair.monster.name) || pair.slot.defaultTitle) + '」的所有车怪内容？')) return;
+      appState.monsters[pair.slot.key] = makeDefaultMonster(pair.slot);
+      renderRoster(); renderActiveEditor(); trySaveStorage();
+      showStatus('已重置当前怪物');
+    };
+    $('btnToggleSave').onclick = function () {
+      var box = $('saveBox');
+      box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+      if (box.style.display === 'block') $('jsonBox').value = JSON.stringify(appState);
+    };
+    $('btnCloseSave').onclick = function () { $('saveBox').style.display = 'none'; };
+    $('btnGenJson').onclick = function () {
+      var s = JSON.stringify(appState);
+      $('jsonBox').value = s;
+      copyText(s, '已生成并复制工程存档串');
+    };
+    $('btnLoadJson').onclick = function () {
+      try {
+        var raw = trimStr($('jsonBox').value);
+        if (!raw) throw new Error('请先粘贴存档串');
+        var d = JSON.parse(raw);
+        if (!d || !d.encounter || !d.monsters) throw new Error('存档串格式不正确');
+        for (var i = 0; i < inputIds.length; i++) {
+          var k = inputIds[i];
+          if (isNonNegInt(d.encounter[k])) $(k).value = d.encounter[k];
+        }
+        appState.monsters = d.monsters;
+        if (typeof d.activeSlotKey === 'string') appState.activeSlotKey = d.activeSlotKey;
+        run();
+        trySaveStorage();
+        showStatus('已从存档串恢复全部进度');
+      } catch (e) {
+        window.alert('恢复失败：' + (e.message || String(e)));
+      }
+    };
+  }
+
+  initPresets();
+  initActions();
+  tryLoadStorage();
+  for (var i = 0; i < inputIds.length; i++) {
+    $(inputIds[i]).value = appState.encounter[inputIds[i]];
+    bindTextChange($(inputIds[i]), run);
+  }
+  run();
+})();
+</script>
+</body>
+</html>
