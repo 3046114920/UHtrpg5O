@@ -1,0 +1,482 @@
+/* Rulebook shared typography and layout stylesheet for Wuxianliu TRPG Quanban 1.05 (1.296)
+   IE11 / MSHTML (hh.exe) standards-mode compatible: fluid full-width, laptop & small-screen friendly */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: SimSun, "NSimSun", "Microsoft YaHei", serif;
+  font-size: 11.5pt;
+  line-height: 1.56;
+}
+
+.page-wrap {
+  width: auto;
+  max-width: 1160px;
+  margin: 0;
+  padding: 10px 20px 24px 20px;
+  background-color: #ffffff;
+}
+
+a {
+  color: #12564f;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  color: #0b3b36;
+}
+
+/* Navigation chrome (isolated from rule text) */
+.top-nav {
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9pt;
+  color: #5b706b;
+  padding: 0 0 5px 0;
+  margin: 0 0 8px 0;
+  border-bottom: 1px solid #e4ece9;
+  line-height: 1.5;
+}
+.top-nav a {
+  color: #145952;
+  margin-right: 3px;
+}
+.top-nav .sep {
+  color: #b7c9c4;
+  margin: 0 3px;
+}
+
+.bot-nav {
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9pt;
+  color: #5b706b;
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid #dce6e2;
+  line-height: 1.5;
+}
+.bot-nav a {
+  color: #145952;
+  margin-right: 10px;
+}
+
+/* Page title */
+h1.doc-title {
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 15pt;
+  font-weight: bold;
+  color: #114b46;
+  border-bottom: 2px solid #155e57;
+  padding: 0 0 5px 0;
+  margin: 0 0 9px 0;
+  line-height: 1.35;
+}
+
+/* In-page Quick-Jump Navigation */
+.toc-bar {
+  background-color: #f3f8f6;
+  border: 1px solid #d0e2dd;
+  border-left: 3px solid #155e57;
+  padding: 6px 10px;
+  margin: 0 0 11px 0;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9pt;
+  line-height: 1.58;
+}
+.toc-label {
+  font-weight: bold;
+  color: #114b46;
+  margin-right: 4px;
+}
+.toc-row {
+  margin: 1px 0;
+}
+.toc-cat-lbl {
+  font-weight: bold;
+  color: #124b45;
+  margin-right: 3px;
+}
+a.toc-chip {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 1px 4px 1px 0;
+  background-color: #ffffff;
+  border: 1px solid #c6dcd6;
+  color: #124b45;
+  text-decoration: none;
+  font-size: 9pt;
+  line-height: 1.45;
+}
+a.toc-chip:hover {
+  background-color: #155e57;
+  color: #ffffff;
+  border-color: #155e57;
+  text-decoration: none;
+}
+
+/* Action banner (e.g. Monster Builder / Quick Ref shortcuts) */
+.tool-banner {
+  background-color: #edf5f3;
+  border: 1px solid #bdd8d0;
+  border-left: 3px solid #0f5c54;
+  padding: 7px 11px;
+  margin: 0 0 10px 0;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #1d3c39;
+}
+.tool-banner .tb-title {
+  display: inline;
+  font-weight: bold;
+  color: #0e4a44;
+  margin-right: 8px;
+}
+a.tool-btn {
+  display: inline-block;
+  background-color: #134f49;
+  color: #ffffff;
+  padding: 2px 10px;
+  margin: 2px 6px 2px 0;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid #0e3d38;
+  font-size: 9.5pt;
+}
+a.tool-btn:hover {
+  background-color: #0c3833;
+  color: #ffffff;
+  text-decoration: none;
+}
+a.tool-btn-sec {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #134f49;
+  padding: 2px 8px;
+  margin: 2px 5px 2px 0;
+  text-decoration: none;
+  border: 1px solid #96bbb1;
+  font-size: 9pt;
+}
+a.tool-btn-sec:hover {
+  background-color: #dfeeea;
+  text-decoration: none;
+}
+
+/* Thematic cluster banner (nav-chrome divider for multi-topic pages) */
+.cluster-bar {
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 10.5pt;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #1c5c56;
+  padding: 4px 10px;
+  margin: 16px 0 6px 0;
+  line-height: 1.4;
+}
+
+/* Rule section headings */
+h2.sec-h {
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 11.5pt;
+  font-weight: bold;
+  color: #114b46;
+  background-color: #f3f7f6;
+  border-left: 3px solid #155e57;
+  padding: 3px 9px;
+  margin: 13px 0 5px 0;
+  line-height: 1.4;
+}
+
+h3.sub-h {
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 11pt;
+  font-weight: bold;
+  color: #1b3f4e;
+  border-bottom: 1px solid #dce6e3;
+  padding: 2px 0;
+  margin: 10px 0 4px 0;
+  line-height: 1.4;
+}
+
+/* Rule body paragraphs */
+.rule-body p {
+  margin: 0 0 4px 0;
+  word-wrap: break-word;
+}
+
+.rule-body p.ex-p {
+  margin: 3px 0 5px 0;
+  padding: 3px 9px;
+  background-color: #f8faf9;
+  border-left: 3px solid #95b3ad;
+  color: #334155;
+}
+
+.rule-body p.note-p {
+  margin: 3px 0 5px 0;
+  padding: 3px 9px;
+  background-color: #fdfaf2;
+  border-left: 3px solid #c9963b;
+  color: #3c2e14;
+}
+
+.rule-body p.lead-kw {
+  margin: 7px 0 4px 0;
+  padding-top: 5px;
+  border-top: 1px solid #e6eeeb;
+}
+
+hr.rule-div {
+  border: 0;
+  border-top: 1px solid #dce5e2;
+  margin: 10px 0;
+}
+
+/* Preserved inline semantic highlights */
+.hl-red {
+  color: #b91c1c;
+}
+.hl-blue {
+  color: #145374;
+}
+
+/* Tables inside rule pages */
+.rule-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 7px 0 10px 0;
+  font-size: 10pt;
+  line-height: 1.48;
+}
+.rule-body table th,
+.rule-body table td {
+  border: 1px solid #c6d5d0;
+  padding: 4px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+.rule-body table th {
+  background-color: #eaf3f0;
+  color: #114b46;
+  font-weight: bold;
+}
+.rule-body table p {
+  margin: 0 0 3px 0;
+}
+.rule-body table p:last-child {
+  margin-bottom: 0;
+}
+
+/* Plain character sheet container (TXT白卡) */
+.sheet-box {
+  background-color: #fafbfa;
+  border: 1px solid #d2ddd9;
+  padding: 10px 14px;
+  font-family: SimSun, "NSimSun", monospace;
+  font-size: 11pt;
+  line-height: 1.55;
+}
+.sheet-box p {
+  margin: 0 0 2px 0;
+}
+
+/* Quick Reference Hub (桌边速查) */
+.qref-intro {
+  background-color: #f3f8f6;
+  border: 1px solid #d0e2dd;
+  border-left: 3px solid #155e57;
+  padding: 6px 10px;
+  margin: 0 0 10px 0;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9.5pt;
+  color: #24403d;
+  line-height: 1.5;
+}
+.qref-card {
+  border: 1px solid #d1dfdb;
+  background-color: #ffffff;
+  margin: 0 0 9px 0;
+}
+.qref-head {
+  background-color: #edf5f3;
+  border-bottom: 1px solid #d1dfdb;
+  padding: 4px 10px;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 10.5pt;
+  font-weight: bold;
+  color: #114b46;
+}
+.qref-body {
+  padding: 4px 8px 6px 8px;
+}
+.qref-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+.qref-tbl td {
+  padding: 3px 6px;
+  border-bottom: 1px solid #eef3f1;
+  vertical-align: top;
+}
+.qref-tbl tr:last-child td {
+  border-bottom: 0;
+}
+.qref-tbl td.q-cat {
+  width: 118px;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-weight: bold;
+  color: #184a45;
+  white-space: nowrap;
+}
+a.q-link {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 1px 4px 1px 0;
+  background-color: #f5faf8;
+  border: 1px solid #c5dbd5;
+  color: #124b45;
+  text-decoration: none;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9pt;
+  line-height: 1.45;
+}
+a.q-link:hover {
+  background-color: #134f49;
+  color: #ffffff;
+  border-color: #134f49;
+  text-decoration: none;
+}
+a.q-link-pri {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 1px 4px 1px 0;
+  background-color: #134f49;
+  border: 1px solid #0e3d38;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9pt;
+  font-weight: bold;
+  line-height: 1.45;
+}
+a.q-link-pri:hover {
+  background-color: #0b332f;
+  color: #ffffff;
+  text-decoration: none;
+}
+.q-note {
+  color: #5b706b;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 8.5pt;
+  margin-left: 2px;
+}
+
+/* Sub-page tab switcher */
+.sub-tabs {
+  margin: 0 0 9px 0;
+  padding: 0 0 5px 0;
+  border-bottom: 1px solid #d4e2de;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9.5pt;
+}
+.sub-tabs a.tab-item,
+.sub-tabs span.tab-cur {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 1px 5px 1px 0;
+  border: 1px solid #bfd6cf;
+  text-decoration: none;
+  line-height: 1.45;
+}
+.sub-tabs a.tab-item {
+  background-color: #f4f9f7;
+  color: #134f49;
+}
+.sub-tabs a.tab-item:hover {
+  background-color: #dfeeea;
+  text-decoration: none;
+}
+.sub-tabs span.tab-cur {
+  background-color: #134f49;
+  color: #ffffff;
+  border-color: #0e3d38;
+  font-weight: bold;
+}
+
+/* Ailment points quick-lookup overview table (nav-chrome) */
+.pt-idx-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 12px 0;
+  font-family: "Microsoft YaHei", SimSun, sans-serif;
+  font-size: 9pt;
+  line-height: 1.38;
+}
+.pt-idx-tbl th,
+.pt-idx-tbl td {
+  border: 1px solid #cde0db;
+  padding: 2px 6px;
+  text-align: left;
+  vertical-align: middle;
+}
+.pt-idx-tbl th {
+  background-color: #e9f3f0;
+  color: #114b46;
+  font-weight: bold;
+}
+.pt-idx-tbl tr:nth-child(even) td {
+  background-color: #f9fbfa;
+}
+.pt-idx-tbl a {
+  font-weight: bold;
+  color: #12564f;
+}
+
+/* Laptop & small-screen compact adjustments (IE11/MSHTML standards mode supports @media) */
+@media screen and (max-width: 960px) {
+  body {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .page-wrap {
+    padding: 7px 11px 18px 11px;
+  }
+  h1.doc-title {
+    font-size: 13.5pt;
+    margin-bottom: 7px;
+  }
+  h2.sec-h {
+    font-size: 11pt;
+    margin: 10px 0 4px 0;
+    padding: 2px 8px;
+  }
+  h3.sub-h {
+    font-size: 10.5pt;
+    margin: 8px 0 3px 0;
+  }
+  .toc-bar {
+    padding: 5px 8px;
+    margin-bottom: 8px;
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+  a.toc-chip {
+    font-size: 8.5pt;
+    padding: 0 5px;
+    margin: 1px 3px 1px 0;
+  }
+  .qref-tbl td.q-cat {
+    width: 92px;
+    font-size: 9pt;
+    white-space: normal;
+  }
+  .pt-idx-tbl th,
+  .pt-idx-tbl td {
+    padding: 2px 4px;
+    font-size: 8.5pt;
+  }
+}
