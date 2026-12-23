@@ -8,20 +8,19 @@
 </head>
 <body>
 <div class="page-wrap">
-<div class="nav-chrome top-nav"><a name="top"></a>无限流TRPG圈版 1.05<span class="sep">|</span><a href="桌边速查.htm">桌边速查</a><span class="sep">·</span><a href="简介.htm">简介</a><span class="sep">·</span><a href="建卡规则.htm">建卡规则</a><span class="sep">·</span><a href="战斗规则.htm">战斗规则</a><span class="sep">·</span><a href="战斗辅助规则.htm">战斗辅助规则</a><span class="sep">·</span><a href="怪卡车卡器.htm">怪卡车卡器</a></div>
+<div class="nav-chrome top-nav"><a name="top"></a>无限流TRPG圈版 1.05<span class="sep">|</span><a href="桌边速查.htm">桌边速查</a><span class="sep">·</span><a href="新人入坑手册.htm">新人入坑</a><span class="sep">·</span><a href="检定与数值运算.htm">检定与运算</a><span class="sep">·</span><a href="建卡规则.htm">建卡规则</a><span class="sep">·</span><a href="战斗规则.htm">战斗规则</a><span class="sep">·</span><a href="攻击伤害与不良结算.htm">攻击与伤害结算</a><span class="sep">·</span><a href="怪卡车卡器.htm">怪卡车卡器</a></div>
 <h1 class="doc-title rule-title">不良状态点数的类型：</h1>
 <div class="nav-chrome sub-tabs">
   <a class="tab-item" href="不良状态与点数.htm">① 不良总则与计算</a>
-  <a class="tab-item" href="固有不良状态.htm">② 固有不良状态一览（44种）</a>
-  <span class="tab-cur">③ 不良状态点数一览（19种）</span>
+  <a class="tab-item" href="固有不良状态.htm">② 固有不良状态一览</a>
+  <span class="tab-cur">③ 不良状态点数一览</span>
 </div>
 <div class="nav-chrome">
 <table class="pt-idx-tbl">
 <tr><th>不良点数</th><th>抵抗属性</th><th>默认豁免</th><th>重度 → 毁灭状态（点击可查对应固有状态）</th></tr>
 <tr><td><a href="#pt_freeze">冻结点数</a></td><td>力量、敏捷</td><td>强韧</td><td><a href="固有不良状态.htm#st_frostbite">冻伤</a> → <a href="固有不良状态.htm#st_frozen">冰封</a>（与燃烧抵消）</td></tr>
 <tr><td><a href="#pt_burn">燃烧点数</a></td><td>敏捷、耐力</td><td>标准动作反射扑灭</td><td>无重度/毁灭（每回合末火焰重伤，与冻结抵消）</td></tr>
-<tr><td><a href="#pt_tinnitus">耳鸣点数</a></td><td>耐力、感知</td><td>强韧</td><td><a href="固有不良状态.htm#st_hardhear">听觉障碍</a> → <a href="固有不良状态.htm#st_deaf">耳聋</a></td></tr>
-<tr><td><a href="#pt_dazzle">目眩点数</a></td><td>耐力、感知</td><td>强韧</td><td><a href="固有不良状态.htm#st_blur">视觉障碍</a> → <a href="固有不良状态.htm#st_blind">目盲</a></td></tr>
+<tr><td><a href="#pt_sense">感官妨碍点数</a></td><td>耐力、感知</td><td>强韧</td><td><a href="固有不良状态.htm#st_sense_disorder">感官失调</a> → <a href="固有不良状态.htm#st_sense_loss">感官缺失</a></td></tr>
 <tr><td><a href="#pt_nausea">恶心点数</a></td><td>耐力、决心</td><td>强韧</td><td><a href="固有不良状态.htm#st_sicken">反胃</a> → <a href="固有不良状态.htm#st_fail">衰竭</a></td></tr>
 <tr><td><a href="#pt_mbind">精神束缚点数</a></td><td>决心、沉着</td><td>意志</td><td><a href="固有不良状态.htm#st_root">定身</a> → <a href="固有不良状态.htm#st_enslave">精神奴役</a></td></tr>
 <tr><td><a href="#pt_entangle">纠缠点数</a></td><td>力量、敏捷</td><td>反射</td><td><a href="固有不良状态.htm#st_root">定身</a> → <a href="固有不良状态.htm#st_disable">失能</a></td></tr>
@@ -59,13 +58,14 @@
 <p class="note-p">特殊：冻结与燃烧效果会相互抵消，在生效前，每点已有的燃烧点数都会和冻结点数先进行抵消，反之亦然。</p>
 <p class="note-p">注意：燃烧点数造成的火焰伤害的来源是造成燃烧点数的单位。</p>
 <p class="note-p">注意：燃烧点数没有重度不良状态与毁灭性后果。</p>
-<h2 class="sec-h"><a name="pt_dazzle"></a>感官妨碍点数</h2>
+<h2 class="sec-h"><a name="pt_sense"></a><a name="pt_dazzle"></a><a name="pt_tinnitus"></a>感官妨碍点数</h2>
 <p>关键抵抗属性：耐力，感知</p>
 <p>感官妨碍是一种干扰、削弱或剥夺人物外界感知能力的负面效果。</p>
 <p>若没有特殊说明，则感官妨碍点数以强韧豁免。</p>
 <p>轻度不良状态：人物的敏感范围下降生效的感官妨碍点数*5米（最低为1米），攻击检定承受生效的感官妨碍点数*1点无名减值。</p>
-<p>重度不良状态：人物进入感官失调状态。</p>
-<p>毁灭性后果：人物永久失去外界感知，进入感官缺失状态。</p>
+<p>重度不良状态：人物进入<a href="固有不良状态.htm#st_sense_disorder">感官失调</a>状态。</p>
+<p>毁灭性后果：人物永久失去外界感知，进入<a href="固有不良状态.htm#st_sense_loss">感官缺失</a>状态。</p>
+<p class="note-p">注：旧资源中提及的“耳鸣点数”“目眩点数”，统一视为“感官妨碍点数”结算。</p>
 <h2 class="sec-h"><a name="pt_nausea"></a>恶心点数</h2>
 <p>关键抵抗属性：耐力，决心</p>
 <p>恶心是一种消化系统的痛苦。</p>
@@ -98,7 +98,7 @@
 <p>关键抵抗属性：耐力，决心</p>
 <p>眩晕状态使人物头晕眼花。</p>
 <p>若没有特殊说明，则眩晕点数以强韧或者意志进行豁免。</p>
-<p>轻度不良状态：人物的伤害上限降低生效的眩晕点数*1点，攻击检定承受生效的眩晕点数*1点无名减值。</p>
+<p>轻度不良状态：人物的成功数上限降低生效的眩晕点数*1点，攻击检定承受生效的眩晕点数*1点无名减值。</p>
 <p>重度不良状态：人物进入失衡状态。</p>
 <p>毁灭性后果：人物进入昏迷状态。</p>
 <h2 class="sec-h"><a name="pt_pain"></a>剧痛点数</h2>
