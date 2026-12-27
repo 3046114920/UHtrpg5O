@@ -206,7 +206,9 @@ h3.sub-h {
   word-wrap: break-word;
 }
 
-.rule-body p.ex-p {
+.rule-body p.ex-p,
+.rule-body div.ex-p,
+.rule-body li.ex-p {
   margin: 3px 0 5px 0;
   padding: 3px 9px;
   background-color: #f8faf9;
@@ -214,7 +216,9 @@ h3.sub-h {
   color: #334155;
 }
 
-.rule-body p.note-p {
+.rule-body p.note-p,
+.rule-body div.note-p,
+.rule-body li.note-p {
   margin: 3px 0 5px 0;
   padding: 3px 9px;
   background-color: #fdfaf2;
