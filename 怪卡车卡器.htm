@@ -463,7 +463,18 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
         hp: i === 0 ? 2 * n : (i === 1 && count ? Math.max(2, Math.floor(2 * n / count)) : null)
       });
     }
-    return { rows: rows, weight: weight, total: total, feat: feat, grade: grade, discount: a === b ? '无折扣' : (a + '/' + b) };
+    var encounterSumD = rows[0].base * rows[0].count + rows[1].base * rows[1].count + rows[2].base * rows[2].count;
+    var rMinDen = n <= 2 ? 4 : (n <= 4 ? 6 : 7);
+    var rMaxDen = n <= 2 ? 3 : (n <= 4 ? 4 : 5);
+    var rewardRatioText = '1/' + rMinDen + ' ~ 1/' + rMaxDen;
+    var rewardMinD = Math.floor(encounterSumD / rMinDen);
+    var rewardMaxD = Math.floor(encounterSumD / rMaxDen);
+    return {
+      rows: rows, weight: weight, total: total, feat: feat, grade: grade,
+      discount: a === b ? '无折扣' : (a + '/' + b),
+      encounterSumD: encounterSumD, rewardRatioText: rewardRatioText,
+      rewardMinD: rewardMinD, rewardMaxD: rewardMaxD
+    };
   }
 
   function getEffectGrade(baseD) {
@@ -959,7 +970,8 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
         '<div class="sub">模板最高 ' + LEVELS[calc.grade] + (r >= 5103 ? '（更高等级另推）' : '') + '　·　总权重 ' + calc.weight + '　·　' + calc.discount + '</div></div>' +
         '<div class="card" style="padding:10px 14px"><b>分配结果（每只怪单独看，未扣模板）</b>' +
         '<table class="data-tbl" style="margin-top:4px"><tr><th>阵容</th><th>每只特性</th><th>专长点</th><th>生命/1D</th></tr>' + rowsHtml + '</table>' +
-        '<p style="margin-top:6px">合计 <b>' + sumD + 'D</b> 特，<b>' + sumPts + '</b> 点专长。<small class="muted">特性向下取整，专长逐只向上取整；杂兵按 1D=2 血。</small></p></div>';
+        '<p style="margin-top:6px">合计 <b>' + sumD + 'D</b> 特，<b>' + sumPts + '</b> 点专长。<small class="muted">特性向下取整，专长逐只向上取整；杂兵按 1D=2 血。</small></p>' +
+        '<p style="margin-top:4px">战后建议每人发放：<b>' + calc.rewardMinD + ' ~ ' + calc.rewardMaxD + 'D 特</b><small class="muted">（按击败怪物总特性 ' + calc.encounterSumD + 'D × ' + calc.rewardRatioText + '；建议支线:分数:XP≈1:1:1，扣除可掉落战利品）</small></p></div>';
 
       var roster = buildRoster(calc);
       currentCtx = { n: n, r: r, counts: counts, calc: calc, grade: calc.grade, roster: roster };
@@ -1621,7 +1633,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
       lines.push('----------------------------------------');
     }
     lines.push('整场总计：可支配 ' + fmtNum(totalBudget) + 'D ｜ 已用 ' + fmtNum(totalSpent) + 'D');
-    lines.push('奖励参考：战胜势均力敌的敌人后，可向每位参战玩家发放相当于敌方模板等级的奖励（扣除可掉落战利品）；建议按 D+1000 搭配 6XP 或 9XP 配比（C/B/A/S 级依三进制顺延）。');
+    lines.push('奖励参考（挂钩击败怪物总特性）：本场击败总特性 ' + ctx.calc.encounterSumD + 'D，建议向每位参战玩家发放 ' + ctx.calc.rewardMinD + ' ~ ' + ctx.calc.rewardMaxD + 'D 特等价资源（按总特性 × ' + ctx.calc.rewardRatioText + '；推荐支线:分数:XP ≈ 1:1:1 拆发，并扣除可掉落战利品价值）。');
     return lines.join('\r\n');
   }
 
