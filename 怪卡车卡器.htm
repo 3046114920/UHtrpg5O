@@ -205,6 +205,33 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
   font-size: 12px;
   margin-top: 6px;
 }
+.st-raise-box {
+  background: #eef5f3;
+  border: 1px solid #cde0da;
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.st-raise-box label { cursor: pointer; display: block; }
+.conv-box {
+  background: #f7faf8;
+  border: 1px dashed #b9cec7;
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin: 7px 0 4px 0;
+  font-size: 12px;
+}
+.conv-result {
+  background: #e9f2ef;
+  border: 1px solid #c7ddd6;
+  border-radius: 5px;
+  padding: 5px 8px;
+  margin: 6px 0 4px 0;
+  color: #124b45;
+}
+.hp-quick-row { margin-top: 6px; }
 .hidden-bar {
   background: #f7f7f2;
   border: 1px dashed #c4cbc0;
@@ -265,7 +292,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
   <table class="sec-head-tbl" style="margin-bottom:8px">
     <tr>
       <td>
-        <small>无限流 TRPG　/　圈版 1.296　·　规则书内置离线车怪工具</small>
+        <small>无限流 TRPG　/　圈版 1.06（1.02）　·　规则书内置离线车怪工具</small>
         <h1>怪卡预算与简易车怪器</h1>
       </td>
       <td class="right">
@@ -297,7 +324,33 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
               </td>
             </tr>
           </table>
-          <small class="muted">白卡填 0（建卡赠送的 12XP、特殊/超凡身份与红利均不计入）。每条 D 级支线×2、每满 500 分与每满 3XP 各 +1（分别舍零头后全队取平均向下取整）。</small>
+          <small class="muted">白卡填 0（建卡赠送的 12XP、特殊/超凡身份与红利均不计入）。每条 D 级支线×2、每满 500 分与每满 3XP 各 +1（余数舍去，全队取平均向下取整）。</small>
+          <div style="margin-top:5px">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnToggleConv">展开：支线/分数/XP &#8594; D特快速换算器</button>
+          </div>
+          <div id="resConvBox" class="conv-box" style="display:none">
+            <table class="form-tbl">
+              <tr>
+                <td style="width:20%"><label class="fld">S支线<input id="cvS" type="text" value="0"></label></td>
+                <td style="width:20%"><label class="fld">A支线<input id="cvA" type="text" value="0"></label></td>
+                <td style="width:20%"><label class="fld">B支线<input id="cvB" type="text" value="0"></label></td>
+                <td style="width:20%"><label class="fld">C支线<input id="cvC" type="text" value="0"></label></td>
+                <td style="width:20%"><label class="fld">D支线<input id="cvD" type="text" value="0"></label></td>
+              </tr>
+            </table>
+            <table class="form-tbl">
+              <tr>
+                <td style="width:50%"><label class="fld">奖励点数（500分=1D）<input id="cvPts" type="text" value="0"></label></td>
+                <td style="width:50%"><label class="fld">有效 XP（3XP=1D，不含建卡12XP）<input id="cvXp" type="text" value="0"></label></td>
+              </tr>
+            </table>
+            <div id="cvResult" class="conv-result">合计：<b>0D 特</b>（支线 0D + 分数 0D + XP 0D）</div>
+            <div>
+              <button type="button" class="btn btn-pri btn-sm" id="btnApplyConvSingle">直接填入人均特性</button>
+              <button type="button" class="btn btn-sm" id="btnApplyConvTeam">按全队总计 &#247; 人数填入</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnResetConv">清零</button>
+            </div>
+          </div>
           <hr style="border:0;border-top:1px solid #e2e6e1;margin:8px 0">
           <table class="form-tbl">
             <tr>
@@ -306,6 +359,9 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
               <td style="width:33.3%"><label class="fld">杂兵数<input id="m" type="text" value="0"></label></td>
             </tr>
           </table>
+          <div class="st-raise-box">
+            <label><input type="checkbox" id="stRaiseTpl"><b>ST 酌情 +1 级模板上限</b><span class="muted">（有玩家拥有高于怪物常规模板上限 2 级的核心战斗兑换时勾选，仍从怪物预算内正常支付）</span></label>
+          </div>
         </div>
       </td>
       <td class="top-right">
@@ -347,7 +403,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
 </div>
 
 <script type="text/javascript">
-/* 100% ES5 / IE11 / CHM 兼容版怪卡预算与简易车怪器（圈版 1.296） */
+/* 100% ES5 / IE11 / CHM 兼容版怪卡预算与简易车怪器（圈版 1.06（1.02）） */
 (function () {
   var LEVELS = ['无支线', 'D', 'C', 'B', 'A', 'S'];
   var TIER_D = [0, 1, 3, 9, 27, 81];
@@ -437,8 +493,8 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     statusTimer = setTimeout(function () { el.innerHTML = ''; }, 2600);
   }
 
-  /* -------------------- 1.296 核心规则推算 -------------------- */
-  function budget(n, r, counts) {
+  /* -------------------- 1.06（1.02）核心规则推算 -------------------- */
+  function budget(n, r, counts, stRaiseTpl) {
     var weight = counts[0] * 3 + counts[1] * 2 + counts[2];
     if (weight < 1 || weight > 12) throw new Error('总权重须在 1 至 12 之间。超过 12 请分批计算。');
     var total = Math.floor(Math.max(15, r) * (n + 4) / 4);
@@ -448,11 +504,12 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     else if (weight <= 5) { a = 3; b = 4; }
     else if (weight <= 8) { a = 7; b = 10; }
     else { a = 1; b = 2; }
-    var thresholds = [21, 63, 189, 567, 1701];
-    var grade = 0, i;
+    var thresholds = [18, 54, 162, 486, 1458];
+    var baseGrade = 0, i;
     for (i = 0; i < thresholds.length; i++) {
-      if (r >= thresholds[i]) grade++;
+      if (r >= thresholds[i]) baseGrade++;
     }
+    var grade = stRaiseTpl ? Math.min(5, baseGrade + 1) : baseGrade;
     var rows = [];
     for (i = 0; i < 3; i++) {
       var count = counts[i];
@@ -464,16 +521,23 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
       });
     }
     var encounterSumD = rows[0].base * rows[0].count + rows[1].base * rows[1].count + rows[2].base * rows[2].count;
-    var rMinDen = n <= 2 ? 4 : (n <= 4 ? 6 : 7);
-    var rMaxDen = n <= 2 ? 3 : (n <= 4 ? 4 : 5);
+    var rMinDen = n <= 2 ? 4 : 6;
+    var rMaxDen = n <= 2 ? 3 : 4;
     var rewardRatioText = '1/' + rMinDen + ' ~ 1/' + rMaxDen;
     var rewardMinD = Math.floor(encounterSumD / rMinDen);
     var rewardMaxD = Math.floor(encounterSumD / rMaxDen);
+    var rewardMidD = Math.round((rewardMinD + rewardMaxD) / 2);
+    var splitPartD = Math.max(0, Math.floor(rewardMidD / 3));
+    var splitBranchD = Math.floor(splitPartD / 2);
+    var splitPts = splitPartD * 500;
+    var splitXp = Math.max(0, rewardMidD - splitBranchD * 2 - splitPartD) * 3;
     return {
-      rows: rows, weight: weight, total: total, feat: feat, grade: grade,
+      rows: rows, weight: weight, total: total, feat: feat,
+      baseGrade: baseGrade, grade: grade, stRaiseTpl: !!stRaiseTpl,
       discount: a === b ? '无折扣' : (a + '/' + b),
       encounterSumD: encounterSumD, rewardRatioText: rewardRatioText,
-      rewardMinD: rewardMinD, rewardMaxD: rewardMaxD
+      rewardMinD: rewardMinD, rewardMaxD: rewardMaxD,
+      rewardSplitHint: (splitBranchD > 0 ? (splitBranchD + 'D支线 + ') : '') + splitPts + '分 + ' + splitXp + 'XP'
     };
   }
 
@@ -529,7 +593,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     } else if (isConsumable) {
       availD = costD;
       availText = '投入 ' + fmtNum(costD) + 'D（怪卡消耗品按每场景一次处理，不享玩家消耗品倍率）';
-      warnings.push('1.296：怪卡消耗品按“每场景一次”处理，实际可用特性请结合场景复核。');
+      warnings.push('1.06（1.02）：怪卡消耗品按“每场景一次”处理，实际可用特性请结合场景复核。');
     } else if (isSlotless) {
       availD = costD;
       availText = fmtNum(availD) + 'D（无槽位物品，无占槽优待与装备模板）';
@@ -720,14 +784,22 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
 
   function calcMonsterSummary(slot, monster, ctx) {
     var maxAllowedTpl = ctx.grade;
-    var minSuggestTpl = slot.role === 'boss' ? ctx.grade : Math.max(0, ctx.grade - 1);
+    var baseTpl = ctx.baseGrade;
+    var minSuggestTpl = slot.role === 'boss' ? baseTpl : Math.max(0, baseTpl - 1);
     var tplTier = (monster.tplTier === '' || monster.tplTier === null || monster.tplTier === undefined)
       ? maxAllowedTpl
       : Math.max(0, Math.min(5, Number(monster.tplTier)));
 
     var warnings = [];
+    var infos = [];
     if (tplTier > maxAllowedTpl) {
-      warnings.push('所选 ' + LEVELS[tplTier] + ' 级模板高于当前人均允许的最高模板（' + LEVELS[maxAllowedTpl] + '级）。');
+      if (!ctx.stRaiseTpl && tplTier === baseTpl + 1) {
+        warnings.push('所选 ' + LEVELS[tplTier] + ' 级模板比常规上限（' + LEVELS[baseTpl] + '级）高 1 级：若有玩家拥有高于怪物常规上限 2 级的核心战斗兑换，可勾选上方“ST 酌情 +1 级模板上限”（仍从怪物预算内正常支付）。');
+      } else {
+        warnings.push('所选 ' + LEVELS[tplTier] + ' 级模板高于当前允许的最高模板（' + LEVELS[maxAllowedTpl] + '级）。');
+      }
+    } else if (ctx.stRaiseTpl && tplTier === maxAllowedTpl && maxAllowedTpl > baseTpl) {
+      infos.push('本怪已启用 ST 酌情 +1 级模板上限（常规 ' + LEVELS[baseTpl] + '级 -> ' + LEVELS[maxAllowedTpl] + '级），模板费用仍从本怪预算内正常扣除。');
     } else if (slot.role !== 'boss' && tplTier < minSuggestTpl) {
       warnings.push('所选 ' + LEVELS[tplTier] + ' 级模板低于建议下限（' + LEVELS[minSuggestTpl] + '级，可与BOSS同级或低一级）。');
     }
@@ -748,8 +820,10 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     var hpGain = Math.floor(hpD * hpPerD);
     var hpRatioLimit = tplTier <= 2 ? (1 / 5) : (1 / 3);
     var hpSuggestMaxD = Math.floor(Math.max(0, totalBudgetD) * hpRatioLimit);
+    var hpSweetMinD = Math.floor(Math.max(0, totalBudgetD) / 10);
+    var hpSweetMaxD = Math.floor(Math.max(0, totalBudgetD) / 6);
     if (hpD > hpSuggestMaxD && totalBudgetD > 0) {
-      warnings.push('生命投入 ' + fmtNum(hpD) + 'D 超过建议上限（' + (tplTier <= 2 ? '无/D/C级 <= 1/5' : 'B/A/S级 <= 1/3') + '，约 ' + hpSuggestMaxD + 'D）。');
+      warnings.push('生命投入 ' + fmtNum(hpD) + 'D 超过建议上限（' + (tplTier <= 2 ? '无/D/C级 <= 1/5' : 'B/A/S级 <= 1/3') + '，约 ' + hpSuggestMaxD + 'D；实战推荐 1/10~1/6 即 ' + hpSweetMinD + '~' + hpSweetMaxD + 'D）。');
     }
 
     var statsD = 0, statDetails = [], i;
@@ -783,13 +857,14 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     var spentD = round2(tplCostD + hpD + statsD + itemsD + skillsD);
     var remainD = round2(totalBudgetD - spentD);
     return {
-      tplTier: tplTier, maxAllowedTpl: maxAllowedTpl, tplCostD: tplCostD,
+      tplTier: tplTier, maxAllowedTpl: maxAllowedTpl, baseTpl: baseTpl, tplCostD: tplCostD,
       featEx: featEx, availFeats: availFeats, totalBudgetD: totalBudgetD,
-      hpD: hpD, autoHpPerD: autoHpPerD, hpPerD: hpPerD, hpGain: hpGain, hpSuggestMaxD: hpSuggestMaxD,
+      hpD: hpD, autoHpPerD: autoHpPerD, hpPerD: hpPerD, hpGain: hpGain,
+      hpSuggestMaxD: hpSuggestMaxD, hpSweetMinD: hpSweetMinD, hpSweetMaxD: hpSweetMaxD,
       statsD: statsD, statDetails: statDetails,
       itemsD: itemsD, itemDetails: itemDetails,
       skillsD: skillsD, skillDetails: skillDetails,
-      spentD: spentD, remainD: remainD, isOver: remainD < 0, warnings: warnings
+      spentD: spentD, remainD: remainD, isOver: remainD < 0, warnings: warnings, infos: infos
     };
   }
 
@@ -820,7 +895,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
   }
 
   var appState = {
-    encounter: { n: 4, r: 6, b: 0, e: 2, m: 0 },
+    encounter: { n: 4, r: 6, b: 0, e: 2, m: 0, stRaiseTpl: false },
     activeSlotKey: 'elite-1',
     monsters: {}
   };
@@ -841,6 +916,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
           var k = inputIds[i];
           if (isNonNegInt(d.encounter[k])) appState.encounter[k] = d.encounter[k];
         }
+        if (typeof d.encounter.stRaiseTpl === 'boolean') appState.encounter.stRaiseTpl = d.encounter.stRaiseTpl;
       }
       if (d && typeof d.activeSlotKey === 'string') appState.activeSlotKey = d.activeSlotKey;
       if (d && d.monsters && typeof d.monsters === 'object') appState.monsters = d.monsters;
@@ -909,14 +985,15 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     return { slot: currentCtx.roster[0], monster: ensureMonster(currentCtx.roster[0]) };
   }
 
-  /* -------------------- 左侧预算与预设 -------------------- */
+  /* -------------------- 左侧预算、预设与资源换算器 -------------------- */
   function initPresets() {
     var list = [
       ['白卡', 4, 0, 1, 0, 0],
       ['首场后 · 双精英', 4, 6, 0, 2, 0],
-      ['三类混编', 4, 16, 1, 1, 1],
-      ['一带三', 4, 63, 1, 0, 3],
-      ['B 级首领', 3, 189, 1, 0, 0]
+      ['D级成团 · 混编', 4, 18, 1, 1, 1],
+      ['C级 · 一带三', 4, 54, 1, 0, 3],
+      ['B级首领', 3, 162, 1, 0, 0],
+      ['A级首领', 4, 486, 1, 0, 0]
     ];
     var wrap = $('presets');
     for (var i = 0; i < list.length; i++) {
@@ -936,6 +1013,60 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     }
   }
 
+  function calcConvTotal() {
+    var s = Math.max(0, Math.floor(Number($('cvS').value) || 0));
+    var a = Math.max(0, Math.floor(Number($('cvA').value) || 0));
+    var b = Math.max(0, Math.floor(Number($('cvB').value) || 0));
+    var c = Math.max(0, Math.floor(Number($('cvC').value) || 0));
+    var d = Math.max(0, Math.floor(Number($('cvD').value) || 0));
+    var pts = Math.max(0, Math.floor(Number($('cvPts').value) || 0));
+    var xp = Math.max(0, Math.floor(Number($('cvXp').value) || 0));
+    var brD = s * 162 + a * 54 + b * 18 + c * 6 + d * 2;
+    var ptsD = Math.floor(pts / 500);
+    var xpD = Math.floor(xp / 3);
+    return { brD: brD, ptsD: ptsD, xpD: xpD, sumD: brD + ptsD + xpD };
+  }
+
+  function updateConvDisplay() {
+    var res = calcConvTotal();
+    var el = $('cvResult');
+    if (el) {
+      el.innerHTML = '合计：<b>' + res.sumD + 'D 特</b>（支线 ' + res.brD + 'D + 分数 ' + res.ptsD + 'D + XP ' + res.xpD + 'D）';
+    }
+  }
+
+  function initResConverter() {
+    var cvIds = ['cvS', 'cvA', 'cvB', 'cvC', 'cvD', 'cvPts', 'cvXp'];
+    for (var i = 0; i < cvIds.length; i++) {
+      bindTextChange($(cvIds[i]), updateConvDisplay);
+    }
+    $('btnToggleConv').onclick = function () {
+      var box = $('resConvBox');
+      var open = box.style.display === 'none';
+      box.style.display = open ? 'block' : 'none';
+      this.innerHTML = open ? '收起：资源换算器' : '展开：支线/分数/XP &#8594; D特快速换算器';
+      if (open) updateConvDisplay();
+    };
+    $('btnApplyConvSingle').onclick = function () {
+      var res = calcConvTotal();
+      $('r').value = res.sumD;
+      run();
+      showStatus('已将 ' + res.sumD + 'D 填入人均特性');
+    };
+    $('btnApplyConvTeam').onclick = function () {
+      var res = calcConvTotal();
+      var players = Math.max(1, Math.floor(Number($('n').value) || 1));
+      var avg = Math.floor(res.sumD / players);
+      $('r').value = avg;
+      run();
+      showStatus('全队 ' + res.sumD + 'D ÷ ' + players + '人 = 人均 ' + avg + 'D');
+    };
+    $('btnResetConv').onclick = function () {
+      for (var j = 0; j < cvIds.length; j++) $(cvIds[j]).value = '0';
+      updateConvDisplay();
+    };
+  }
+
   var runningBudget = false;
   function run() {
     if (runningBudget) return;
@@ -948,14 +1079,15 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
         vals.push(parseNum($(inputIds[i]).value));
       }
       var n = vals[0], r = vals[1], counts = [vals[2], vals[3], vals[4]];
+      var stRaiseTpl = $('stRaiseTpl') ? !!$('stRaiseTpl').checked : false;
       for (i = 0; i < vals.length; i++) {
         if (!isNonNegInt(vals[i])) throw new Error('请填写有效的非负整数，玩家至少一人。');
       }
       if (n < 1 || !isNonNegInt((n + 4) * Math.max(15, r) * 30)) {
         throw new Error('请填写有效的非负整数，玩家至少一人。');
       }
-      appState.encounter = { n: n, r: r, b: counts[0], e: counts[1], m: counts[2] };
-      var calc = budget(n, r, counts);
+      appState.encounter = { n: n, r: r, b: counts[0], e: counts[1], m: counts[2], stRaiseTpl: stRaiseTpl };
+      var calc = budget(n, r, counts, stRaiseTpl);
       var rowsHtml = '', sumD = 0, sumPts = 0;
       var roleNames = ['BOSS', '精英', '杂兵'];
       for (i = 0; i < 3; i++) {
@@ -965,16 +1097,20 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
         sumPts += row.points * row.count;
         rowsHtml += '<tr><td>' + roleNames[i] + ' × ' + row.count + '</td><td>' + row.base + 'D</td><td>' + row.points + '</td><td>' + (row.hp ? row.hp : '—') + '</td></tr>';
       }
+      var gradeNote = (stRaiseTpl && calc.grade > calc.baseGrade)
+        ? ('（常规 ' + LEVELS[calc.baseGrade] + ' 级，ST酌情+1级）')
+        : (r >= 4374 ? '（SS及以上可依表顺延）' : '');
       $('out').innerHTML =
         '<div class="hero">单只 BOSS 基准　<strong>' + calc.total + 'D ＋ ' + calc.feat + ' 点专长</strong>' +
-        '<div class="sub">模板最高 ' + LEVELS[calc.grade] + (r >= 5103 ? '（更高等级另推）' : '') + '　·　总权重 ' + calc.weight + '　·　' + calc.discount + '</div></div>' +
+        '<div class="sub">模板最高 ' + LEVELS[calc.grade] + gradeNote + '　·　总权重 ' + calc.weight + '　·　' + calc.discount + '</div>' +
+        '<div class="sub" style="margin-top:3px;font-size:12px">门槛按 &#8970;人均D特÷18&#8971;（18 / 54 / 162 / 486 / 1458 &#8594; D / C / B / A / S，4374 &#8594; SS）；若有玩家拥高于常规上限 2 级的核心战斗兑换，ST 可酌情 +1 级（仍从预算扣费）</div></div>' +
         '<div class="card" style="padding:10px 14px"><b>分配结果（每只怪单独看，未扣模板）</b>' +
         '<table class="data-tbl" style="margin-top:4px"><tr><th>阵容</th><th>每只特性</th><th>专长点</th><th>生命/1D</th></tr>' + rowsHtml + '</table>' +
         '<p style="margin-top:6px">合计 <b>' + sumD + 'D</b> 特，<b>' + sumPts + '</b> 点专长。<small class="muted">特性向下取整，专长逐只向上取整；杂兵按 1D=2 血。</small></p>' +
-        '<p style="margin-top:4px">战后建议每人发放：<b>' + calc.rewardMinD + ' ~ ' + calc.rewardMaxD + 'D 特</b><small class="muted">（按击败怪物总特性 ' + calc.encounterSumD + 'D × ' + calc.rewardRatioText + '；建议支线:分数:XP≈1:1:1，扣除可掉落战利品）</small></p></div>';
+        '<p style="margin-top:4px">战后建议每人发放：<b>' + calc.rewardMinD + ' ~ ' + calc.rewardMaxD + 'D 特</b><small class="muted">（击败总特性 ' + calc.encounterSumD + 'D × ' + calc.rewardRatioText + '；约合 1:1:1 拆分参考：' + calc.rewardSplitHint + '，扣除可掉落战利品）</small></p></div>';
 
       var roster = buildRoster(calc);
-      currentCtx = { n: n, r: r, counts: counts, calc: calc, grade: calc.grade, roster: roster };
+      currentCtx = { n: n, r: r, counts: counts, calc: calc, baseGrade: calc.baseGrade, grade: calc.grade, stRaiseTpl: stRaiseTpl, roster: roster };
       var found = false;
       for (i = 0; i < roster.length; i++) {
         ensureMonster(roster[i]);
@@ -1057,9 +1193,18 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     var sum = calcMonsterSummary(slot, monster, currentCtx);
     var tplOpts = '', i;
     for (i = 0; i < LEVELS.length; i++) {
-      var tag = (i === currentCtx.grade) ? '（最高推荐）'
-        : ((slot.role !== 'boss' && i === Math.max(0, currentCtx.grade - 1)) ? '（低一级可选）'
-        : (i > currentCtx.grade ? '（超限）' : ''));
+      var tag = '';
+      if (currentCtx.stRaiseTpl && currentCtx.grade > currentCtx.baseGrade) {
+        if (i === currentCtx.grade) tag = '（ST酌情+1级上限）';
+        else if (i === currentCtx.baseGrade) tag = '（常规最高）';
+        else if (slot.role !== 'boss' && i === Math.max(0, currentCtx.baseGrade - 1)) tag = '（低一级可选）';
+        else if (i > currentCtx.grade) tag = '（超限）';
+      } else {
+        if (i === currentCtx.grade) tag = '（最高推荐）';
+        else if (slot.role !== 'boss' && i === Math.max(0, currentCtx.grade - 1)) tag = '（低一级可选）';
+        else if (i === currentCtx.grade + 1) tag = '（ST可酌情+1级）';
+        else if (i > currentCtx.grade + 1) tag = '（超限）';
+      }
       tplOpts += '<option value="' + i + '"' + (sum.tplTier === i ? ' selected' : '') + '>' + LEVELS[i] + '级模板' + tag + '</option>';
     }
 
@@ -1089,7 +1234,12 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
       '    <td style="width:33.3%"><label class="fld">每 1D 加生命上限<span class="hint" id="monHpPerDHint">留空自动 ' + sum.autoHpPerD + ' 点</span><input id="monHpPerD" type="text" value="' + esc(monster.hpPerDOverride) + '"></label></td>' +
       '    <td style="width:33.3%"><label class="fld">预计新增生命上限<input id="monHpGainRead" type="text" readonly value="+' + sum.hpGain + ' 点" style="font-weight:bold"></label></td>' +
       '  </tr></table>' +
-      '  <small class="muted">1.296：BOSS 1D=2×人数；精英再除以精英数向下取整（最低2）；杂兵 1D=2。固定快疗与临时生命按原价 1D 记入下方“基础数据”。</small>' +
+      '  <div class="hp-quick-row">' +
+      '    <button type="button" class="btn btn-ghost btn-sm" id="btnHpSweetMin">一键填 1/10（偏脆快节奏）</button>' +
+      '    <button type="button" class="btn btn-ghost btn-sm" id="btnHpSweetMax">一键填 1/6（均衡耐打）</button>' +
+      '    <button type="button" class="btn btn-ghost btn-sm" id="btnHpCap">一键填建议上限</button>' +
+      '  </div>' +
+      '  <small class="muted">1.06（1.02）：BOSS 1D=2×人数；精英÷精英数向下取整（最低2）；杂兵 1D=2。受击优先扣原本生命值，血量上限相关能力仅计原本生命值上限（原本血量 = 耐力 + 体型体积 + 传奇耐力×4 + 其他调整值）。因须打满严重再推满恶性，建议购血控制在总特性 1/10~1/6 避免冗长刮痧；固定快疗/临时生命按原价记入下方“基础数据”。</small>' +
       '</div>' +
 
       '<div class="card">' +
@@ -1103,7 +1253,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
       '</div>' +
 
       '<div class="card">' +
-      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>⑤ 自制技能（1.296 自动推能耗、补正与模板封顶） <small id="skillSumTag"></small></h2></td><td class="right"><button type="button" class="btn btn-pri btn-sm" id="btnAddAttackSkill">+ 攻击招式</button><button type="button" class="btn btn-sm" id="btnAddBuffSkill">+ BUFF / 功能技</button></td></tr></table></div>' +
+      '  <div class="sec-head"><table class="sec-head-tbl"><tr><td><h2>⑤ 自制技能（1.06 自动推能耗、补正与模板封顶） <small id="skillSumTag"></small></h2></td><td class="right"><button type="button" class="btn btn-pri btn-sm" id="btnAddAttackSkill">+ 攻击招式</button><button type="button" class="btn btn-sm" id="btnAddBuffSkill">+ BUFF / 功能技</button></td></tr></table></div>' +
       '  <div id="skillsList"></div>' +
       '</div>' +
 
@@ -1137,6 +1287,15 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     bindTextChange($('monFeatNotes'), function () { monster.featNotes = this.value; updateExportPreview(); trySaveStorage(); });
     bindTextChange($('monHpD'), function () { monster.hpD = trimStr(this.value) === '' ? 0 : Number(this.value); updateLiveMetrics(); trySaveStorage(); });
     bindTextChange($('monHpPerD'), function () { monster.hpPerDOverride = trimStr(this.value); updateLiveMetrics(); trySaveStorage(); });
+    function applyQuickHp(val) {
+      monster.hpD = val;
+      if ($('monHpD')) $('monHpD').value = val;
+      updateLiveMetrics();
+      trySaveStorage();
+    }
+    $('btnHpSweetMin').onclick = function () { applyQuickHp(calcMonsterSummary(slot, monster, currentCtx).hpSweetMinD); };
+    $('btnHpSweetMax').onclick = function () { applyQuickHp(calcMonsterSummary(slot, monster, currentCtx).hpSweetMaxD); };
+    $('btnHpCap').onclick = function () { applyQuickHp(calcMonsterSummary(slot, monster, currentCtx).hpSuggestMaxD); };
 
     $('btnAddStat').onclick = function () {
       monster.stats.push(makeDefaultStat());
@@ -1319,7 +1478,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
     var monster = getActivePair().monster;
     var box = $('skillsList');
     if (!monster.skills.length) {
-      box.innerHTML = '<div class="empty-hint">暂无自制技能。点右上按钮新增，输入投入 D 特后自动按 1.296 推算效果等级、模板封顶、能耗与实际可用特性。</div>';
+      box.innerHTML = '<div class="empty-hint">暂无自制技能。点右上按钮新增，输入投入 D 特后自动按 1.06（1.02）推算效果等级、模板封顶、能耗与实际可用特性。</div>';
       return;
     }
     var actions = [
@@ -1503,7 +1662,10 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
       var sum = calcMonsterSummary(slot, monster, currentCtx);
       var title = trimStr(monster.name) || slot.defaultTitle;
       var remainLbl = sum.isOver ? ('超支 ' + fmtNum(-sum.remainD) + 'D！') : ('剩余 ' + fmtNum(sum.remainD) + 'D');
-      var warnHtml = '', i;
+      var warnHtml = '', infoHtml = '', i;
+      for (i = 0; i < sum.infos.length; i++) {
+        infoHtml += '<div class="alert alert-info">说明：' + esc(sum.infos[i]) + '</div>';
+      }
       for (i = 0; i < sum.warnings.length; i++) {
         warnHtml += '<div class="alert alert-warn">提示：' + esc(sum.warnings[i]) + '</div>';
       }
@@ -1522,7 +1684,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
         '  <div class="hud-note">可用战斗专长：<b>' + sum.availFeats + '</b> 点（分配 ' + slot.points + featExStr + '）　·　生命上限新增：<b>+' + sum.hpGain + '</b>（' + fmtNum(sum.hpPerD) + '点/D）　·　怪物不可加限次换特；表内每影片1次按每场景1次（×3）计</div>' +
         '</div>' +
         (sum.isOver ? ('<div class="alert alert-err">当前怪物已超支 ' + fmtNum(-sum.remainD) + 'D，请削减投入或出售专长点（1:1）。</div>') : '') +
-        warnHtml;
+        infoHtml + warnHtml;
 
       var tplInfo = BIO_TPL_INFO[sum.tplTier];
       if ($('tplRefBox')) {
@@ -1534,7 +1696,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
       if ($('featAvailNote')) $('featAvailNote').innerHTML = '当前可用战斗专长：<b>' + sum.availFeats + '</b> 点';
       if ($('monHpPerDHint')) $('monHpPerDHint').innerHTML = '留空自动 ' + sum.autoHpPerD + ' 点';
       if ($('monHpGainRead')) $('monHpGainRead').value = '+' + sum.hpGain + ' 点';
-      if ($('hpSuggestTag')) $('hpSuggestTag').innerHTML = '建议上限 <= ' + sum.hpSuggestMaxD + 'D（' + (sum.tplTier <= 2 ? '1/5' : '1/3') + '）';
+      if ($('hpSuggestTag')) $('hpSuggestTag').innerHTML = '实战推荐 1/10~1/6（' + sum.hpSweetMinD + '~' + sum.hpSweetMaxD + 'D）｜ 建议上限 <= ' + sum.hpSuggestMaxD + 'D（' + (sum.tplTier <= 2 ? '1/5' : '1/3') + '）';
 
       updateStatDisplays();
       updateItemDisplays();
@@ -1620,8 +1782,9 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
 
   function formatEncounterText(ctx) {
     var lines = [];
-    lines.push('=== 圈版 1.296 遭遇怪卡清单 ===');
-    lines.push('玩家：' + ctx.n + ' 人 ｜ 实际人均：' + ctx.r + 'D ｜ 最高模板：' + LEVELS[ctx.grade] + '级');
+    lines.push('=== 圈版 1.06（1.02）遭遇怪卡清单 ===');
+    var tplCapTxt = LEVELS[ctx.grade] + '级' + (ctx.stRaiseTpl && ctx.grade > ctx.baseGrade ? ('（常规' + LEVELS[ctx.baseGrade] + '级，ST酌情+1级）') : '');
+    lines.push('玩家：' + ctx.n + ' 人 ｜ 实际人均：' + ctx.r + 'D ｜ 最高模板：' + tplCapTxt);
     lines.push('阵容：BOSS×' + ctx.counts[0] + '、精英×' + ctx.counts[1] + '、杂兵×' + ctx.counts[2] + '（总权重 ' + ctx.calc.weight + '，' + ctx.calc.discount + '）');
     lines.push('');
     var totalSpent = 0, totalBudget = 0, i;
@@ -1721,6 +1884,7 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
           var k = inputIds[i];
           if (isNonNegInt(d.encounter[k])) $(k).value = d.encounter[k];
         }
+        if ($('stRaiseTpl')) $('stRaiseTpl').checked = !!d.encounter.stRaiseTpl;
         appState.monsters = d.monsters;
         if (typeof d.activeSlotKey === 'string') appState.activeSlotKey = d.activeSlotKey;
         run();
@@ -1733,11 +1897,16 @@ input[type=checkbox] { vertical-align: middle; margin: 0 5px 0 0; }
   }
 
   initPresets();
+  initResConverter();
   initActions();
   tryLoadStorage();
   for (var i = 0; i < inputIds.length; i++) {
     $(inputIds[i]).value = appState.encounter[inputIds[i]];
     bindTextChange($(inputIds[i]), run);
+  }
+  if ($('stRaiseTpl')) {
+    $('stRaiseTpl').checked = !!appState.encounter.stRaiseTpl;
+    $('stRaiseTpl').onclick = run;
   }
   run();
 })();
